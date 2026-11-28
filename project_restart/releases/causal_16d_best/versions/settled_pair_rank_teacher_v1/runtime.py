@@ -29,14 +29,14 @@ def arguments(description):
     return cli
 
 
-def configure(args):
+def configure(args, *, upstream_only=False):
     sys.setrecursionlimit(max(6000,sys.getrecursionlimit()))
     os.environ['TULIN_RUN_DIR'] = str(args.run_dir.resolve())
     os.environ['TULIN_PRIOR_SRC'] = str(args.prior_src.resolve())
     os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG',':4096:8')
     if args.rolling:
         os.environ['TULIN_ROLLING'] = str(args.rolling.resolve())
-    paths = [HERE/'src']+[VERSIONS/name/'src' for name in
+    paths = ([] if upstream_only else [HERE/'src'])+[VERSIONS/name/'src' for name in
              ('replica_innovation_labels_v1','basket_cash_feedback_v1','five_tick_field_curve_v1')]
     sys.path[:0] = list(map(str,[*paths,args.prior_src.resolve(),VERSIONS.parent/'src']))
     import torch

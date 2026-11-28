@@ -20,7 +20,7 @@ def history(directory):
 
 
 def prepare(args):
-    configure(args)
+    configure(args,upstream_only=True)
     from version_paths import CACHE
     from prepare_dense_settled_reference_v1 import update
     from experiment_causal_cross_horizon_ridge_v1 import measure
