@@ -1,5 +1,5 @@
 {
-  "status": "NUMERICAL_DIFFERENCE_REPRODUCED_FULL_RECHECK_RUNNING",
+  "status": "LARGE_BATCH_NOT_APPROVED_REFERENCE_50ROW_RECHECK_RUNNING",
   "initial_day0_max_abs_by_target": [
     3.528594970703125e-05,
     4.120916128158569e-05,
@@ -29,7 +29,9 @@
     }
   ],
   "absolute_tolerance_unchanged": 0.0001,
-  "action": "Pad independent batch tail to 512 using duplicate independent rows and discard dummy outputs; rerun full20 checks.",
+  "action": "Use official 50-row execution and identical torch float32 reductions for an independent full-day window reference; full20 verification required.",
   "official_stream_changed": false,
-  "official_full20_score_changed": false
+  "official_full20_score_changed": false,
+  "padded_512row_recheck_failed_date": 16,
+  "padded_512row_max_abs_on_date16": 0.00034080445766448975
 }

@@ -105,7 +105,7 @@ def main():
     cli.add_argument('--repo', type=Path, required=True)
     cli.add_argument('--run-dir', type=Path, required=True)
     cli.add_argument('--data', type=Path, required=True)
-    cli.add_argument('--stage', choices=['cache', 'backbone', 'pressure', 'spread', 'bar', 'factor', 'k16'], required=True)
+    cli.add_argument('--stage', choices=['cache', 'backbone', 'pressure', 'spread', 'bar', 'factor', 'k16', 'normalized'], required=True)
     args = cli.parse_args()
     repo, run = args.repo.resolve(), args.run_dir.resolve()
     if not run.is_relative_to(repo) or run == repo:
@@ -130,7 +130,8 @@ def main():
         started = time.perf_counter()
         domestic = [sys.executable, '-u', str(Path(__file__).with_name('execute_domestic.py').resolve()),
                     '--prior-src', str(isolated/'src'), '--script']
-        command = ([*domestic, 'reproduce_restart_k16.py'] if args.stage == 'k16' else
+        command = ([sys.executable, '-u', str(Path(__file__).with_name('train_normalized_core.py').resolve()), '--repo', str(repo)] if args.stage == 'normalized' else
+                   [*domestic, 'reproduce_restart_k16.py'] if args.stage == 'k16' else
                    [*domestic, 'train_release.py', 'backbone'] if args.stage == 'backbone' else
                    [sys.executable, '-u', str(Path(__file__).with_name('train_existing_component.py').resolve()),
                     '--prior-src', str(isolated/'src'), '--component', args.stage])

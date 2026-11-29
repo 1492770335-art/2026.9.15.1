@@ -20,16 +20,20 @@ def stream(models, x):
 
 
 @torch.inference_mode()
-def batch(models, raw, device):
+def batch(models, raw, device, chunk=50):
     own = raw.astype(np.float32).reshape(-1, 100)
     grid = own.reshape(-1, 50, 100)
-    mean, std = grid.mean(1), grid.std(1, ddof=1)
+    # Match the deployed float32 reduction exactly; the training NumPy reduction
+    # has small rounding differences that TF32 GRU arithmetic can amplify.
+    gpu = torch.from_numpy(grid).to(device)
+    mean = np.stack([current.mean(0).cpu().numpy() for current in gpu])
+    std = np.stack([current.std(0).cpu().numpy() for current in gpu])
     ticks = np.repeat(np.arange(len(grid)), 50)
     output = np.empty((len(own), 3), dtype=np.float32)
     for k, model in enumerate(models):
         market = model.members[0].gru.input_size == 300
-        for begin in range(0, len(own), 512):
-            ids = np.arange(begin, min(begin+512, len(own)))
+        for begin in range(0, len(own), chunk):
+            ids = np.arange(begin, min(begin+chunk, len(own)))
             source = ids[:, None]-(np.arange(15, -1, -1)[None, :]*50)
             valid = np.arange(16)[None, :] >= (16-np.minimum(16, ticks[ids]+1))[:, None]
             source = source.clip(0, len(own)-1)
@@ -41,8 +45,8 @@ def batch(models, raw, device):
             # The final short cuDNN batch can select a different precision path.
             # Pad with independent duplicate rows; predictions of real rows do
             # not interact across the batch dimension in these per-stock GRUs.
-            if valid_count < 512:
-                x = np.concatenate((x, np.repeat(x[-1:], 512-valid_count, axis=0)), axis=0)
+            if valid_count < chunk:
+                x = np.concatenate((x, np.repeat(x[-1:], chunk-valid_count, axis=0)), axis=0)
             tensor = torch.from_numpy(x).to(device)
             output[ids, k] = torch.stack([member(tensor) for member in model.members]).mean(0)[:valid_count, 0].cpu().numpy()
     return output.reshape(-1, 50, 3)
@@ -58,6 +62,7 @@ def maximum(a, b):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--repo', type=Path, required=True)
+    cli.add_argument('--dates', nargs='+', type=int, default=list(range(20)))
     args = cli.parse_args()
     repo = args.repo.resolve()
     release = repo/'project_restart/releases/official_submission_20d'
@@ -68,7 +73,7 @@ def main():
     models = load_official(release/'src/official_original/evaluate.py')('', str(directory), 'cuda:0').models
     daily, total_rows = [], 0
     rng = np.random.default_rng(20261129)
-    for day in range(20):
+    for day in args.dates:
         raw = np.load(cache/f'day_{day:02d}_x.npy')
         expected = np.load(scratch/f'prediction_sequence_{day:02d}.npy', mmap_mode='r')
         prediction = batch(models, raw, 'cuda:0')
@@ -84,14 +89,16 @@ def main():
         daily.append(row)
         total_rows += len(raw)*50
         print('K16 audited day', day, row['full_batch_stream_max_abs'], flush=True)
-    if total_rows != 4681350:
+    if args.dates == list(range(20)) and total_rows != 4681350:
         raise ValueError('Incomplete row coverage')
-    write_json(release/'results/k16_correctness.json', {
+    write_json(release/('results/k16_correctness.json' if args.dates == list(range(20)) else 'results/k16_correctness_subset.json'), {
         'status': 'INTERMEDIATE_K16_BEHAVIORAL_CHECKS_PASS', 'rows': total_rows,
         'submission_file_sha256': validate_commit(directory), 'daily': daily,
         'label_input': 'Neither labels nor parquet are read by this audit; only feature arrays are loaded.',
         'cross_day_reset': 'Each day tested after a different day or mutated prefix.',
         'final_best_model_validated': False,
+        'batch_execution_rows': 50,
+        'numerical_execution_note': 'Whole-day windows constructed independently, then executed with official per-tick batch size and identical float32 reductions. Larger cuDNN batches remain numerically inconsistent at 1e-4 and are not approved for deployment.',
         'independent_environment': 'Fresh process with submission-local source; not a separate installed environment.'})
 
 

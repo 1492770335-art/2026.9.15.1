@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "device": "cpu",
+  "ticks": 10,
+  "shape": [
+    10,
+    50,
+    3
+  ],
+  "reset_exact": true,
+  "network_access": false,
+  "dataset_or_cache_access": false,
+  "submission_file_sha256": {
+    "base.py": "46a01e107a5ae9c75e1bccb1185619f473dd2b670b243c16ab3fc0f8b7edfef5",
+    "network.py": "50245a5db30ff78fb89b0b8d083611fa5ad5504584c45d761b98fa3cd140a918",
+    "description.md": "cb98e865f84760f2d9b7009384eb7f4735a088c7d9eeb24d16dcec13728832d2",
+    "conf/Model_0.json": "95066df2b8d1ab65d19cf0fc3fd78d70f00abca7f79414b614fd90d5ae61165c",
+    "conf/Model_1.json": "95066df2b8d1ab65d19cf0fc3fd78d70f00abca7f79414b614fd90d5ae61165c",
+    "conf/Model_2.json": "97d8da0f3fc6fc684f22198c202216a125cc50d8cdc38ea160c4034f8d8aa3f9",
+    "model/Model_0.pth": "0404608fa71047354d86a2a871e129c31204d13a9b74bae24a16d57a81913675",
+    "model/Model_1.pth": "8965c13b775f959f4eb1807ff3228a98a582e541309e8a06179946d24f218752",
+    "model/Model_2.pth": "d5d23284f813cdb2d814f107eefa9e01011c6a54f8e0a75f656d2e59e84c656d"
+  },
+  "scope": "Fresh isolated directory/process, existing installed environment; not a separately installed clean environment.",
+  "final_best_model_validated": false
+}

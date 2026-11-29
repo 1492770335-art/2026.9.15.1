@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "fresh_remote_checkpoints_verified": 3,
+  "files": {
+    "intermediate/k16_16d/commit/model/Model_0.pth": {
+      "sha256": "0404608fa71047354d86a2a871e129c31204d13a9b74bae24a16d57a81913675",
+      "bytes": 1987145
+    },
+    "intermediate/k16_16d/commit/model/Model_1.pth": {
+      "sha256": "8965c13b775f959f4eb1807ff3228a98a582e541309e8a06179946d24f218752",
+      "bytes": 1987145
+    },
+    "intermediate/k16_16d/commit/model/Model_2.pth": {
+      "sha256": "d5d23284f813cdb2d814f107eefa9e01011c6a54f8e0a75f656d2e59e84c656d",
+      "bytes": 1065545
+    }
+  }
+}

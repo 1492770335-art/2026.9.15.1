@@ -16,6 +16,9 @@ def main():
     cli.add_argument('--repo', type=Path, required=True)
     args = cli.parse_args()
     repo = args.repo.resolve()
+    status_path = repo/'project_restart/releases/official_submission_20d/results/normalized_core_training.json'
+    write_json(status_path, {'status': 'RUNNING_ORIGINAL_NORMALIZED_COMPONENT_TRAINING',
+        'train_dates': list(range(16)), 'final_model_ready': False, 'external_data_used': False})
     prior = repo/'local_runs/source_rebuild/causal_16d_best/src'
     install(prior)
     import experiment_y2_normalized_outer as outer
@@ -54,7 +57,18 @@ def main():
         del model
         gc.collect()
         torch.cuda.empty_cache()
-    write_json(repo/'project_restart/releases/official_submission_20d/results/normalized_core_training.json',
+    del X, y, tick
+    gc.collect()
+    # The original stack also consumes normalized MSE128/64 experts in earlier
+    # routing/reference stages. Rebuild both original sizes, not only the final Huber arm.
+    outer.OUT.mkdir(parents=True, exist_ok=True)
+    outer.train(source)
+    import json
+    for record in json.loads((outer.OUT/'training.json').read_text()):
+        path = Path(record['checkpoint'])
+        records.append({'target': 2, 'seed': record['seed'], 'hidden': record['hidden'],
+                        'path': str(path.relative_to(prior)), 'sha256': sha256(path)})
+    write_json(status_path,
         {'status': 'SELECTED_NORMALIZED_CORE_COMPONENTS_TRAINED_NOT_FULL_CHAIN',
          'train_dates': list(range(16)), 'records': records, 'final_model_ready': False})
 

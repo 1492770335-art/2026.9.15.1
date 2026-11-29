@@ -1,0 +1,47 @@
+{
+  "status": "MEASURED_INTERMEDIATE_COMPONENT",
+  "groups": {
+    "train_partition": {
+      "dates": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "rows": 3745100,
+      "Y1": 0.5173698623119921,
+      "Y2": 0.43874698045949284,
+      "Y3": 0.3005831756683262,
+      "score_unrounded": 0.38538965443440937,
+      "score_official_4dp": 0.3854
+    },
+    "validation_partition": {
+      "dates": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "rows": 936250,
+      "Y1": 0.48405347146289596,
+      "Y2": 0.3380152335439471,
+      "Y3": 0.18973029388199913,
+      "score_unrounded": 0.2930804112967629,
+      "score_official_4dp": 0.2931
+    }
+  },
+  "hidden_test": null,
+  "final_best_model": false
+}

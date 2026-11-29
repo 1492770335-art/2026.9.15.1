@@ -1,0 +1,37 @@
+{
+  "status": "INTERMEDIATE_K16_BEHAVIORAL_CHECKS_PASS",
+  "rows": 234050,
+  "submission_file_sha256": {
+    "base.py": "3040608d734778fec9d07fda444d418ab134ec07a64a133bb498150bfdb7f064",
+    "network.py": "fa82a14cc04e48a3f3db536a43e81ed68fd06f46565a09c2638166e3972fa9ab",
+    "description.md": "cb98e865f84760f2d9b7009384eb7f4735a088c7d9eeb24d16dcec13728832d2",
+    "conf/Model_0.json": "95066df2b8d1ab65d19cf0fc3fd78d70f00abca7f79414b614fd90d5ae61165c",
+    "conf/Model_1.json": "95066df2b8d1ab65d19cf0fc3fd78d70f00abca7f79414b614fd90d5ae61165c",
+    "conf/Model_2.json": "97d8da0f3fc6fc684f22198c202216a125cc50d8cdc38ea160c4034f8d8aa3f9",
+    "model/Model_0.pth": "0404608fa71047354d86a2a871e129c31204d13a9b74bae24a16d57a81913675",
+    "model/Model_1.pth": "8965c13b775f959f4eb1807ff3228a98a582e541309e8a06179946d24f218752",
+    "model/Model_2.pth": "d5d23284f813cdb2d814f107eefa9e01011c6a54f8e0a75f656d2e59e84c656d"
+  },
+  "daily": [
+    {
+      "date": 16,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 2.1338462829589844e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "69": 0.0,
+        "224": 2.1338462829589844e-05,
+        "248": 2.1338462829589844e-05
+      },
+      "future_mutation_max_abs": 2.1338462829589844e-05,
+      "reset_after_pollution_max_abs": 2.1338462829589844e-05
+    }
+  ],
+  "label_input": "Neither labels nor parquet are read by this audit; only feature arrays are loaded.",
+  "cross_day_reset": "Each day tested after a different day or mutated prefix.",
+  "final_best_model_validated": false,
+  "batch_execution_rows": 50,
+  "numerical_execution_note": "Whole-day windows constructed independently, then executed with official per-tick batch size and identical float32 reductions. Larger cuDNN batches remain numerically inconsistent at 1e-4 and are not approved for deployment.",
+  "independent_environment": "Fresh process with submission-local source; not a separate installed environment."
+}
