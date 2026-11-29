@@ -117,6 +117,8 @@ def main():
     monitor.start()
     cuda = torch.device(args.device).type == 'cuda'
     if cuda:
+        torch.cuda.init()
+        torch.cuda.set_device(torch.device(args.device))
         torch.cuda.reset_peak_memory_stats(args.device)
     load_start = time.perf_counter()
     evaluator = load_official(args.official)(str(args.data), str(args.commit), args.device)

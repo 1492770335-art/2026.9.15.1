@@ -1,0 +1,42 @@
+{
+  "status": "MEASURED_INTERMEDIATE_COMPONENT",
+  "model": "rebuilt_original_k16_9member",
+  "train_dates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "evaluation_dates": [
+    16,
+    17,
+    18,
+    19
+  ],
+  "scope": "out_of_sample_by_date",
+  "official_4day_evaluation": {
+    "corr0": 0.4841,
+    "corr1": 0.338,
+    "corr2": 0.1897,
+    "score": 0.2931
+  },
+  "rows": 936250,
+  "Y1": 0.48405347146289596,
+  "Y2": 0.3380152335439471,
+  "Y3": 0.18973029388199913,
+  "score_unrounded": 0.2930804112967629,
+  "score_official_4dp": 0.2931,
+  "not_settled_pair_rank_teacher": true
+}

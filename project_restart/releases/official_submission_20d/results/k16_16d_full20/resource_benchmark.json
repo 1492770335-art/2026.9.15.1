@@ -1,0 +1,21 @@
+{
+  "status": "MEASURED",
+  "loading_seconds": 0.14730370021425188,
+  "official_evaluate_wall_seconds": 462.9786574000027,
+  "ticks": 93627,
+  "all_three_targets_observed_tick_ms_mean": 4.731442368120307,
+  "all_three_targets_observed_tick_ms_p95": 7.002079999999999,
+  "all_three_targets_observed_tick_ms_p99": 8.860022,
+  "peak_process_rss_sampled_bytes": 1588305920,
+  "rss_sampling_interval_seconds": 0.02,
+  "cuda_max_allocated_bytes": 215058432,
+  "cuda_max_reserved_bytes": 245366784,
+  "observer_overhead_included": true,
+  "timing_note": "Tick timing spans three model calls, synchronization, validation and capture of targets 0/1; excludes final target capture. Wall time includes data loading and official scoring.",
+  "python_version": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+  "torch_version": "2.14.1+cu126",
+  "numpy_version": "2.5.4",
+  "polars_version": "2.1.0",
+  "device": "cuda:0",
+  "threads": 2
+}
