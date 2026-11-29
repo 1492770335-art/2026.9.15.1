@@ -25,6 +25,11 @@ def main():
             target = release/f'results/source_rebuild/{stage}_16d.log'
             target.write_text(log.read_text(encoding='utf-8').replace(str(repo), '$REPO'), encoding='utf-8', newline='\n')
     manifest_path = release/'manifest.json'
+    for path in release.rglob('*'):
+        if (path.is_file() and path.suffix in {'.py', '.md', '.json', '.csv', '.log', '.txt'}
+                and not any(part in {'.venv', '__pycache__'} for part in path.relative_to(release).parts)
+                and path != release/'src/official_original/evaluate.py'):
+            path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n'))
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     manifest['external_data_policy'] = 'PROHIBITED'
     manifest['historical_model_eligible_for_submission'] = False
