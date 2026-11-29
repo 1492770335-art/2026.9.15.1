@@ -33,5 +33,8 @@
   "historical_score_rounded_4dp": 0.3752,
   "measured_this_run": null,
   "source": "../causal_16d_best/versions/settled_pair_rank_teacher_v1/README.md",
-  "warning": "Validation dates repeatedly used in model comparison; not a new blind holdout."
+  "warning": "Validation dates repeatedly used in model comparison; not a new blind holdout.",
+  "external_data_policy": "PROHIBITED",
+  "historical_model_compliance": "INELIGIBLE_EXTERNAL_DATA",
+  "external_data_permission": "PROHIBITED"
 }

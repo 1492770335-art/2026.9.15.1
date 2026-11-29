@@ -57,6 +57,7 @@
   "full_public_rows": 4681350,
   "expected_full_ticks": 93627,
   "new_models_allowed": false,
-  "external_data_permission": "UNCONFIRMED",
-  "final_public_score_scope": "in_sample_after_20d_retrain"
+  "external_data_permission": "PROHIBITED",
+  "final_public_score_scope": "in_sample_after_20d_retrain",
+  "candidate": "domestic-only compliance adaptation; historical score invalidated"
 }

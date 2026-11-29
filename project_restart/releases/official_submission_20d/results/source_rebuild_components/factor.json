@@ -1,0 +1,33 @@
+{
+  "status": "COMPONENT_16D_COMPLETE",
+  "stage": "factor",
+  "started_at": "2026-11-29T14:43:28.304414+08:00",
+  "train_dates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "architecture_changed": false,
+  "upstream_source_copy_manifest_sha256": "7603981936575d8e19d85ff0b5f0cd97198abf9ed9a9506e604f72056809f23d",
+  "cache": "COMPLETE_20_PUBLIC_DAYS",
+  "final_model_ready": false,
+  "final_score": null,
+  "exit_code": 0,
+  "elapsed_seconds": 162.59855109988712,
+  "finished_at": "2026-11-29T14:46:10.904299+08:00",
+  "weight_sha256": "b73a49ce034d60c5dace1a9a2c9d8203ee557f685152e122398648f7d43b3183",
+  "weight_bytes": 552610
+}

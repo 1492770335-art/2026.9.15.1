@@ -7,6 +7,8 @@
   "daily_reset": null,
   "cross_day_pollution": null,
   "parameter_provenance": null,
-  "external_data_permission": "UNCONFIRMED",
-  "independent_environment_load": null
+  "external_data_permission": "PROHIBITED",
+  "independent_environment_load": null,
+  "external_data_policy": "PROHIBITED",
+  "historical_model_compliance": "INELIGIBLE_EXTERNAL_DATA"
 }

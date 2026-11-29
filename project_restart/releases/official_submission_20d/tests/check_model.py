@@ -84,7 +84,8 @@ def main():
         'submission_file_sha256': hashes, 'official_evaluator_sha256': sha256(args.official),
         'dates': results, 'rows': sum(r['rows'] for r in results),
         'independent_environment': 'NOT_TESTED_BY_THIS_SCRIPT',
-        'external_data_permission': 'UNCONFIRMED',
+        'external_data_policy': 'PROHIBITED', 'external_data_used': None,
+        'provenance_checks': 'REQUIRES_SEPARATE_AUDIT',
         'label_removal_isolation': 'Feature-only path checked; filesystem isolation requires a separate fresh-process run'})
 
 

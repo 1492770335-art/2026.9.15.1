@@ -1,0 +1,4 @@
+training 16 1
+training 16 6
+training 16 12
+Existing component trained: bar $REPO\local_runs\source_rebuild\causal_16d_best\src\artifacts\project_restart_generalization\shared_bar_gru_v1\net_16.pth

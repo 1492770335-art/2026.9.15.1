@@ -73,12 +73,39 @@ def cache(data, directory):
         'note': 'Public data only; training entry points retain their original end-date cutoffs.'})
 
 
+def legacy_layout(repo, isolated, data):
+    """Recreate the released scripts' relative layout without changing original sources."""
+    prior = isolated/'src'
+    legacy = prior/'2026.9.15.1'
+    copies = [(repo/'project_restart/src', legacy/'project_restart/src'),
+              (repo/'project_restart/configs', legacy/'project_restart/configs'),
+              (repo/'project_restart/experiments', legacy/'project_restart/experiments'),
+              (repo/'project_restart/releases/turing_submission_v1', legacy/'project_restart/releases/turing_submission_v1'),
+              (repo/'project/project', legacy/'project/project')]
+    for source, dest in copies:
+        if not dest.exists():
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copytree(source, dest, ignore=shutil.ignore_patterns('__pycache__', 'data', '*.pyc'))
+    for parent in (prior/'project/data', legacy/'project/project/data'):
+        parent.mkdir(parents=True, exist_ok=True)
+        target = parent/'public.parquet'
+        if target.exists():
+            if sha256(target) != sha256(data):
+                raise ValueError('Legacy relative dataset path contains different data')
+        else:
+            # Same-volume hard link, read only by the original training code.
+            try:
+                os.link(data, target)
+            except OSError:
+                shutil.copyfile(data, target)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--repo', type=Path, required=True)
     cli.add_argument('--run-dir', type=Path, required=True)
     cli.add_argument('--data', type=Path, required=True)
-    cli.add_argument('--stage', choices=['cache', 'backbone', 'pressure', 'spread', 'bar', 'factor'], required=True)
+    cli.add_argument('--stage', choices=['cache', 'backbone', 'pressure', 'spread', 'bar', 'factor', 'k16'], required=True)
     args = cli.parse_args()
     repo, run = args.repo.resolve(), args.run_dir.resolve()
     if not run.is_relative_to(repo) or run == repo:
@@ -87,6 +114,8 @@ def main():
     if args.stage == 'cache':
         cache(args.data.resolve(), isolated/'src/artifacts/joint_transformer/cache')
     else:
+        if args.stage == 'k16':
+            legacy_layout(repo, isolated, args.data.resolve())
         env = dict(os.environ, OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='1', POLARS_MAX_THREADS='2',
                    PYTHONIOENCODING='utf-8', CUBLAS_WORKSPACE_CONFIG=':4096:8')
         log = run/f'{args.stage}_16d.log'
@@ -99,7 +128,10 @@ def main():
             'cache': 'COMPLETE_20_PUBLIC_DAYS', 'final_model_ready': False, 'final_score': None}
         write_json(status_path, status)
         started = time.perf_counter()
-        command = ([sys.executable, '-u', 'train_release.py', 'backbone'] if args.stage == 'backbone' else
+        domestic = [sys.executable, '-u', str(Path(__file__).with_name('execute_domestic.py').resolve()),
+                    '--prior-src', str(isolated/'src'), '--script']
+        command = ([*domestic, 'reproduce_restart_k16.py'] if args.stage == 'k16' else
+                   [*domestic, 'train_release.py', 'backbone'] if args.stage == 'backbone' else
                    [sys.executable, '-u', str(Path(__file__).with_name('train_existing_component.py').resolve()),
                     '--prior-src', str(isolated/'src'), '--component', args.stage])
         with log.open('a', encoding='utf-8') as stream:
@@ -116,12 +148,16 @@ def main():
         directories = {'backbone': 'phase_future_book_v1', 'pressure': 'symmetric_pressure_network_v1',
                        'spread': 'pairwise_spread_decoder_v1', 'bar': 'shared_bar_gru_v1',
                        'factor': 'dynamic_factor_return_net_v1'}
-        weight = isolated/'src/artifacts/project_restart_generalization'/directories[args.stage]/'net_16.pth'
-        if code == 0:
+        weight = (isolated/'src/artifacts/project_restart_generalization'/directories[args.stage]/'net_16.pth'
+                  if args.stage in directories else None)
+        if code == 0 and weight is not None:
             if not weight.is_file():
                 raise FileNotFoundError('Training returned success but no backbone weight exists')
             status['weight_sha256'] = sha256(weight)
             status['weight_bytes'] = weight.stat().st_size
+        if code == 0 and args.stage == 'k16':
+            built = isolated/'src/artifacts/project_restart_k16_reproduction'
+            status['checkpoint_sha256'] = {p.relative_to(built).as_posix(): sha256(p) for p in built.rglob('*.pth')}
         write_json(component_record, status)
         write_json(status_path, status)
         if code:

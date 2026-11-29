@@ -1,0 +1,10 @@
+{
+  "status": "POLICY_INSTALLED_NOT_MODEL_VALIDATED",
+  "rule": "EXTERNAL_DATA_PROHIBITED_USER_CONFIRMED",
+  "external_event_prior": "omitted; use existing in-domain parent",
+  "fi2010_neural_transfer": "disabled; use existing in-domain parent if called",
+  "cross_market_marked_renewal": "external correction omitted",
+  "external_panel_message_origins": "external correction omitted",
+  "network_during_model_execution": "blocked",
+  "downstream_refit_required": true
+}

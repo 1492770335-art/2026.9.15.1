@@ -22,8 +22,9 @@ def package(root):
         raise ValueError('Measured submission files differ from package files')
     if audit.get('status') != 'PASS' or audit.get('submission_file_sha256') != hashes:
         raise ValueError('No passing correctness report for these exact submission files')
-    if audit.get('external_data_permission') != 'CONFIRMED':
-        raise ValueError('External data permission has not been confirmed')
+    if (audit.get('external_data_policy') != 'PROHIBITED' or audit.get('external_data_used') is not False
+            or audit.get('provenance_checks') != 'PASS'):
+        raise ValueError('Domestic-only parameter provenance has not passed')
     paths = sorted(p for p in (root/'commit').rglob('*') if p.is_file() and '__pycache__' not in p.parts)
     expected = {'base.py', 'network.py', 'description.md'}
     expected |= {f'conf/Model_{k}.json' for k in range(3)}

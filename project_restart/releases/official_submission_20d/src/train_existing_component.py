@@ -13,6 +13,8 @@ def main():
     cli.add_argument('--component', choices=['pressure', 'spread', 'bar', 'factor'], required=True)
     args = cli.parse_args()
     sys.path.insert(0, str(args.prior_src.resolve()))
+    from domestic_only_policy import install
+    install(args.prior_src)
     torch.set_num_threads(2)
     names = {'pressure': 'experiment_symmetric_pressure_network_v1',
              'spread': 'experiment_pairwise_spread_decoder_v1',
