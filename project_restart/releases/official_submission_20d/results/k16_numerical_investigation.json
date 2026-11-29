@@ -1,5 +1,5 @@
 {
-  "status": "LARGE_BATCH_NOT_APPROVED_REFERENCE_50ROW_RECHECK_RUNNING",
+  "status": "OFFICIAL_50ROW_REFERENCE_FULL20_PASS_LARGER_BATCH_NOT_APPROVED",
   "initial_day0_max_abs_by_target": [
     3.528594970703125e-05,
     4.120916128158569e-05,
@@ -33,5 +33,7 @@
   "official_stream_changed": false,
   "official_full20_score_changed": false,
   "padded_512row_recheck_failed_date": 16,
-  "padded_512row_max_abs_on_date16": 0.00034080445766448975
+  "padded_512row_max_abs_on_date16": 0.00034080445766448975,
+  "official_50row_reference_full20_max_abs": 8.046627044677734e-05,
+  "official_50row_rows_checked": 4681350
 }

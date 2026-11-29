@@ -1,0 +1,303 @@
+{
+  "status": "INTERMEDIATE_K16_BEHAVIORAL_CHECKS_PASS",
+  "rows": 4681350,
+  "submission_file_sha256": {
+    "base.py": "46a01e107a5ae9c75e1bccb1185619f473dd2b670b243c16ab3fc0f8b7edfef5",
+    "network.py": "50245a5db30ff78fb89b0b8d083611fa5ad5504584c45d761b98fa3cd140a918",
+    "description.md": "cb98e865f84760f2d9b7009384eb7f4735a088c7d9eeb24d16dcec13728832d2",
+    "conf/Model_0.json": "95066df2b8d1ab65d19cf0fc3fd78d70f00abca7f79414b614fd90d5ae61165c",
+    "conf/Model_1.json": "95066df2b8d1ab65d19cf0fc3fd78d70f00abca7f79414b614fd90d5ae61165c",
+    "conf/Model_2.json": "97d8da0f3fc6fc684f22198c202216a125cc50d8cdc38ea160c4034f8d8aa3f9",
+    "model/Model_0.pth": "0404608fa71047354d86a2a871e129c31204d13a9b74bae24a16d57a81913675",
+    "model/Model_1.pth": "8965c13b775f959f4eb1807ff3228a98a582e541309e8a06179946d24f218752",
+    "model/Model_2.pth": "d5d23284f813cdb2d814f107eefa9e01011c6a54f8e0a75f656d2e59e84c656d"
+  },
+  "daily": [
+    {
+      "date": 0,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 2.6285648345947266e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "69": 0.0,
+        "224": 0.0,
+        "248": 0.0
+      },
+      "future_mutation_max_abs": 0.0,
+      "reset_after_pollution_max_abs": 0.0
+    },
+    {
+      "date": 1,
+      "rows": 234100,
+      "full_batch_stream_max_abs": 1.9252300262451172e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "55": 0.0,
+        "82": 0.0,
+        "114": 0.0
+      },
+      "future_mutation_max_abs": 0.0,
+      "reset_after_pollution_max_abs": 1.6361474990844727e-05
+    },
+    {
+      "date": 2,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 3.4928321838378906e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "71": 0.0,
+        "102": 2.2530555725097656e-05,
+        "221": 2.2530555725097656e-05
+      },
+      "future_mutation_max_abs": 2.2530555725097656e-05,
+      "reset_after_pollution_max_abs": 2.485513687133789e-05
+    },
+    {
+      "date": 3,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 4.351884126663208e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "164": 2.4490058422088623e-05,
+        "184": 4.351884126663208e-05,
+        "201": 4.351884126663208e-05
+      },
+      "future_mutation_max_abs": 2.4490058422088623e-05,
+      "reset_after_pollution_max_abs": 4.351884126663208e-05
+    },
+    {
+      "date": 4,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 2.2679567337036133e-05,
+      "prefix_max_abs": {
+        "1": 2.384185791015625e-07,
+        "16": 9.5367431640625e-07,
+        "127": 9.5367431640625e-07,
+        "147": 9.5367431640625e-07,
+        "204": 9.5367431640625e-07
+      },
+      "future_mutation_max_abs": 9.5367431640625e-07,
+      "reset_after_pollution_max_abs": 2.2679567337036133e-05
+    },
+    {
+      "date": 5,
+      "rows": 234100,
+      "full_batch_stream_max_abs": 2.5987625122070312e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "141": 1.6689300537109375e-05,
+        "197": 1.6689300537109375e-05,
+        "230": 1.6689300537109375e-05
+      },
+      "future_mutation_max_abs": 1.6689300537109375e-05,
+      "reset_after_pollution_max_abs": 1.6689300537109375e-05
+    },
+    {
+      "date": 6,
+      "rows": 234100,
+      "full_batch_stream_max_abs": 8.046627044677734e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 9.5367431640625e-07,
+        "26": 8.046627044677734e-05,
+        "74": 8.046627044677734e-05,
+        "240": 8.046627044677734e-05
+      },
+      "future_mutation_max_abs": 8.046627044677734e-05,
+      "reset_after_pollution_max_abs": 8.046627044677734e-05
+    },
+    {
+      "date": 7,
+      "rows": 234100,
+      "full_batch_stream_max_abs": 5.340576171875e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "67": 0.0,
+        "147": 0.0,
+        "189": 1.4901161193847656e-05
+      },
+      "future_mutation_max_abs": 0.0,
+      "reset_after_pollution_max_abs": 1.4901161193847656e-05
+    },
+    {
+      "date": 8,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 4.8995018005371094e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "32": 0.0,
+        "36": 0.0,
+        "50": 0.0
+      },
+      "future_mutation_max_abs": 0.0,
+      "reset_after_pollution_max_abs": 4.8995018005371094e-05
+    },
+    {
+      "date": 9,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 3.36766242980957e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "43": 0.0,
+        "153": 0.0,
+        "250": 0.0
+      },
+      "future_mutation_max_abs": 0.0,
+      "reset_after_pollution_max_abs": 2.384185791015625e-07
+    },
+    {
+      "date": 10,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 4.303455352783203e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "119": 0.0,
+        "134": 0.0,
+        "198": 0.0
+      },
+      "future_mutation_max_abs": 0.0,
+      "reset_after_pollution_max_abs": 1.1920928955078125e-05
+    },
+    {
+      "date": 11,
+      "rows": 234100,
+      "full_batch_stream_max_abs": 3.0279159545898438e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "39": 0.0,
+        "103": 0.0,
+        "202": 3.0279159545898438e-05
+      },
+      "future_mutation_max_abs": 3.0279159545898438e-05,
+      "reset_after_pollution_max_abs": 3.0279159545898438e-05
+    },
+    {
+      "date": 12,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 3.8564205169677734e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "35": 0.0,
+        "124": 3.8564205169677734e-05,
+        "192": 3.8564205169677734e-05
+      },
+      "future_mutation_max_abs": 3.8564205169677734e-05,
+      "reset_after_pollution_max_abs": 3.8564205169677734e-05
+    },
+    {
+      "date": 13,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 3.5881996154785156e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "127": 4.172325134277344e-06,
+        "133": 4.172325134277344e-06,
+        "185": 1.7881393432617188e-05
+      },
+      "future_mutation_max_abs": 1.7881393432617188e-05,
+      "reset_after_pollution_max_abs": 1.7881393432617188e-05
+    },
+    {
+      "date": 14,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 3.7670135498046875e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 9.5367431640625e-07,
+        "50": 9.5367431640625e-07,
+        "94": 1.0728836059570312e-05,
+        "224": 1.0728836059570312e-05
+      },
+      "future_mutation_max_abs": 1.0728836059570312e-05,
+      "reset_after_pollution_max_abs": 1.0728836059570312e-05
+    },
+    {
+      "date": 15,
+      "rows": 234100,
+      "full_batch_stream_max_abs": 2.574920654296875e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "57": 0.0,
+        "77": 0.0,
+        "182": 0.0
+      },
+      "future_mutation_max_abs": 0.0,
+      "reset_after_pollution_max_abs": 2.193450927734375e-05
+    },
+    {
+      "date": 16,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 2.1338462829589844e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "44": 0.0,
+        "62": 0.0,
+        "87": 0.0
+      },
+      "future_mutation_max_abs": 2.1338462829589844e-05,
+      "reset_after_pollution_max_abs": 2.1338462829589844e-05
+    },
+    {
+      "date": 17,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 1.537799835205078e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "37": 0.0,
+        "141": 5.7220458984375e-06,
+        "223": 1.2099742889404297e-05
+      },
+      "future_mutation_max_abs": 5.7220458984375e-06,
+      "reset_after_pollution_max_abs": 1.2099742889404297e-05
+    },
+    {
+      "date": 18,
+      "rows": 234050,
+      "full_batch_stream_max_abs": 4.1961669921875e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "87": 1.2874603271484375e-05,
+        "134": 1.2874603271484375e-05,
+        "157": 1.2874603271484375e-05
+      },
+      "future_mutation_max_abs": 1.2874603271484375e-05,
+      "reset_after_pollution_max_abs": 4.1961669921875e-05
+    },
+    {
+      "date": 19,
+      "rows": 234100,
+      "full_batch_stream_max_abs": 2.1070241928100586e-05,
+      "prefix_max_abs": {
+        "1": 0.0,
+        "16": 0.0,
+        "170": 1.6748905181884766e-05,
+        "189": 1.6748905181884766e-05,
+        "232": 1.6748905181884766e-05
+      },
+      "future_mutation_max_abs": 1.6748905181884766e-05,
+      "reset_after_pollution_max_abs": 1.6748905181884766e-05
+    }
+  ],
+  "label_input": "Neither labels nor parquet are read by this audit; only feature arrays are loaded.",
+  "cross_day_reset": "Each day tested after a different day or mutated prefix.",
+  "final_best_model_validated": false,
+  "batch_execution_rows": 50,
+  "numerical_execution_note": "Whole-day windows constructed independently, then executed with official per-tick batch size and identical float32 reductions. Larger cuDNN batches remain numerically inconsistent at 1e-4 and are not approved for deployment.",
+  "independent_environment": "Fresh process with submission-local source; not a separate installed environment."
+}
