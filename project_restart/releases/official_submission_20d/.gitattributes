@@ -4,4 +4,4 @@ commit/model/*.pth filter=lfs diff=lfs merge=lfs -text
 commit.zip filter=lfs diff=lfs merge=lfs -text
 results/source_rebuild/checkpoints/**/*.pth filter=lfs diff=lfs merge=lfs -text
 intermediate/**/model/*.pth filter=lfs diff=lfs merge=lfs -text
-intermediate/**/commit/*.py -text
+intermediate/**/commit/*.py -text whitespace=cr-at-eol
