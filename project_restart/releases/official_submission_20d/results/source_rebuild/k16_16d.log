@@ -81,3 +81,15 @@ Saved completed epoch market_s42_y0 2
 {"stage": "training", "model": "market_s42_y0", "epoch": 3, "batch": 2750, "batches": 3658, "mean_loss": 0.8181705662120472, "elapsed_seconds": 138.6, "epoch_eta_seconds": 45.8}
 {"stage": "training", "model": "market_s42_y0", "epoch": 3, "batch": 3000, "batches": 3658, "mean_loss": 0.8155453579028448, "elapsed_seconds": 151.4, "epoch_eta_seconds": 33.2}
 {"stage": "training", "model": "market_s42_y0", "epoch": 3, "batch": 3250, "batches": 3658, "mean_loss": 0.8149750066720522, "elapsed_seconds": 165.2, "epoch_eta_seconds": 20.7}
+{"stage": "training", "model": "market_s42_y0", "epoch": 3, "batch": 3500, "batches": 3658, "mean_loss": 0.814525491135461, "elapsed_seconds": 176.7, "epoch_eta_seconds": 8.0}
+{"stage": "training", "model": "market_s42_y0", "epoch": 3, "batch": 3658, "batches": 3658, "mean_loss": 0.8164303023549496, "elapsed_seconds": 184.3, "epoch_eta_seconds": 0.0}
+Saved completed epoch market_s42_y0 3
+{"stage": "training", "model": "market_s42_y0", "epoch": 4, "batch": 1, "batches": 3658, "mean_loss": 0.8476464748382568, "elapsed_seconds": 0.1, "epoch_eta_seconds": 184.5}
+{"stage": "training", "model": "market_s42_y0", "epoch": 4, "batch": 250, "batches": 3658, "mean_loss": 0.8053308289051055, "elapsed_seconds": 12.7, "epoch_eta_seconds": 172.6}
+{"stage": "training", "model": "market_s42_y0", "epoch": 4, "batch": 500, "batches": 3658, "mean_loss": 0.811298801779747, "elapsed_seconds": 25.3, "epoch_eta_seconds": 159.7}
+{"stage": "training", "model": "market_s42_y0", "epoch": 4, "batch": 750, "batches": 3658, "mean_loss": 0.8133990779717764, "elapsed_seconds": 38.3, "epoch_eta_seconds": 148.4}
+{"stage": "training", "model": "market_s42_y0", "epoch": 4, "batch": 1000, "batches": 3658, "mean_loss": 0.8169793388843536, "elapsed_seconds": 51.5, "epoch_eta_seconds": 136.8}
+{"stage": "training", "model": "market_s42_y0", "epoch": 4, "batch": 1250, "batches": 3658, "mean_loss": 0.8129806094646453, "elapsed_seconds": 64.2, "epoch_eta_seconds": 123.7}
+{"stage": "training", "model": "market_s42_y0", "epoch": 4, "batch": 1500, "batches": 3658, "mean_loss": 0.8152036789655686, "elapsed_seconds": 76.8, "epoch_eta_seconds": 110.5}
+{"stage": "training", "model": "market_s42_y0", "epoch": 4, "batch": 1750, "batches": 3658, "mean_loss": 0.8146933711596898, "elapsed_seconds": 89.4, "epoch_eta_seconds": 97.5}
+{"stage": "training", "model": "market_s42_y0", "epoch": 4, "batch": 2000, "batches": 3658, "mean_loss": 0.8142622458934784, "elapsed_seconds": 102.9, "epoch_eta_seconds": 85.3}

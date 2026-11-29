@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "checkpoints_verified": 5,
+  "checks": {
+    "backbone": {
+      "sha256": "a8fbbc3241da2ffcf75c02392c5dc78621e58e121f0424aba9a64ff78ae20279",
+      "bytes": 528710,
+      "fresh_remote_download_verified": true
+    },
+    "pressure": {
+      "sha256": "3919c531a02b3396f367ef4fbf77a0af8a7021e922d4b74ae39c01515b1cf557",
+      "bytes": 432783,
+      "fresh_remote_download_verified": true
+    },
+    "spread": {
+      "sha256": "b573090e68c3351f2400e3dcae8b462cf068a640cf27c8e810b1672279ece6b7",
+      "bytes": 262052,
+      "fresh_remote_download_verified": true
+    },
+    "bar": {
+      "sha256": "18ae71c893d9c3f0f94414d7329bb963f6d82ef562f828249c5fb58cd0df0281",
+      "bytes": 213961,
+      "fresh_remote_download_verified": true
+    },
+    "factor": {
+      "sha256": "b73a49ce034d60c5dace1a9a2c9d8203ee557f685152e122398648f7d43b3183",
+      "bytes": 552610,
+      "fresh_remote_download_verified": true
+    }
+  }
+}
