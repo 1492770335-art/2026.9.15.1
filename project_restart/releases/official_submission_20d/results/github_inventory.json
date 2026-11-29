@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-11-29T14:28:19.258057+08:00",
+  "branches": [
+    {
+      "name": "main",
+      "commit": {
+        "sha": "9af3462a5d49fcba8d788c666d68e7a29e9ddf63",
+        "url": "https://api.github.com/repos/1492770335-art/2026.9.15.1/commits/9af3462a5d49fcba8d788c666d68e7a29e9ddf63"
+      },
+      "protected": false
+    },
+    {
+      "name": "release/causal-16d-best",
+      "commit": {
+        "sha": "85e4de7cae6de76265c1965a65405910f8367a46",
+        "url": "https://api.github.com/repos/1492770335-art/2026.9.15.1/commits/85e4de7cae6de76265c1965a65405910f8367a46"
+      },
+      "protected": false
+    }
+  ],
+  "tags": [],
+  "releases": [],
+  "actions_artifacts": {
+    "total_count": 0,
+    "artifacts": []
+  },
+  "local_full_history_commit_count": 12,
+  "history": [
+    "85e4de7cae6de76265c1965a65405910f8367a46 Use the trained target indices in the peer model rolling fit",
+    "daf35a36b2f3c8c9dbf7b923e110aea0e56e9c08 Release peer ranking model with partially settled training targets",
+    "1ba2f7e2a5de44c7dcd57bc0b0e8d8eda2a054da Release cross-panel innovation calibration for 16-day model",
+    "5006dc8ee454ed84304a92c034a51c5575488fd4 Release cross-basket feedback and cumulative 16-day readouts",
+    "25a42406c7a72bff1bc099f5d85f417a4c66ec13 Release five-tick book field readout for the 16-day model",
+    "023d81475d96706f9922758cf0dbab288b2d702f Release causal 16-day training code and instructions (0.37095868)",
+    "2e58a9de73091f140504c137318a61a5ce4aa1b2 Condition stock forecast revisions on cycle phase (four-day score 0.36240663)",
+    "d565d50e35e906db6486de6eec4787c00d97475a Calibrate target-specific cycle strength (four-day score 0.36235740)",
+    "7600ab4420a80200d9280c57c29938575c4e97eb Publish 16-day forecasting training sources and usage guide",
+    "9af3462a5d49fcba8d788c666d68e7a29e9ddf63 Add full competition project artifacts",
+    "a196b0b10d8ff947669b01b02c681110b0fbc198 Add Turing modeling competition source code",
+    "f45b043d693dc75be151e12b5d8f0184bb926fac Initial commit"
+  ]
+}

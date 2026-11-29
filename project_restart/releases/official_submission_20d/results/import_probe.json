@@ -1,0 +1,9 @@
+{
+  "status": "BLOCKED",
+  "trained_weights_loaded": false,
+  "model_evaluated": false,
+  "expected_final_coefficients_relative_to_run_dir": "artifacts\\dense_settled_pair_rank_teacher_v1\\weights.npz",
+  "error_type": "FileNotFoundError",
+  "error": "Missing best release fitted coefficients: C:\\Users\\asus\\Desktop\\图灵杯\\official-release\\local_runs\\source_rebuild\\run\\artifacts\\dense_settled_pair_rank_teacher_v1\\weights.npz",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\asus\\Desktop\\图灵杯\\official-release\\project_restart\\releases\\official_submission_20d\\src\\probe_best_release.py\", line 31, in main\n    raise FileNotFoundError('Missing best release fitted coefficients: '+str(weight))\nFileNotFoundError: Missing best release fitted coefficients: C:\\Users\\asus\\Desktop\\图灵杯\\official-release\\local_runs\\source_rebuild\\run\\artifacts\\dense_settled_pair_rank_teacher_v1\\weights.npz\n"
+}

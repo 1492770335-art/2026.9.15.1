@@ -1,0 +1,4 @@
+training 16 1
+training 16 8
+training 16 16
+$REPO\local_runs\source_rebuild\causal_16d_best\src\artifacts\project_restart_generalization\phase_future_book_v1\net_16.pth

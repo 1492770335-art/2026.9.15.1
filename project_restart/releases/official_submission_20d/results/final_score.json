@@ -1,0 +1,17 @@
+{
+  "status": "NOT_RUN_SOURCE_REBUILD_IN_PROGRESS",
+  "model": null,
+  "train_dates": null,
+  "evaluation_dates": null,
+  "expected_rows": 4681350,
+  "evaluated_rows": 0,
+  "Y1": null,
+  "Y2": null,
+  "Y3": null,
+  "score_unrounded": null,
+  "score_official_4dp": null,
+  "scope": "20d_train_20d_eval_will_be_in_sample",
+  "hidden_test_score": null,
+  "model_training_date": null,
+  "model_evaluation_date": null
+}

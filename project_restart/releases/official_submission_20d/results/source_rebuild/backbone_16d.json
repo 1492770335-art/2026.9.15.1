@@ -1,0 +1,29 @@
+{
+  "status": "TRAINED_EXISTING_COMPONENT_NOT_FINAL_MODEL",
+  "train_dates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "weight_sha256": "a8fbbc3241da2ffcf75c02392c5dc78621e58e121f0424aba9a64ff78ae20279",
+  "weight_bytes": 528710,
+  "elapsed_seconds": 122.12241620011628,
+  "training_finished_at": "2026-11-29T14:36:30.639488+08:00",
+  "architecture_changed": false,
+  "hyperparameters_changed": false,
+  "original_entry": "causal_16d_best/src/train_release.py backbone",
+  "score": null
+}

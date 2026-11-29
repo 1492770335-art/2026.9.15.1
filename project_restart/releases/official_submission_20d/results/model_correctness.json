@@ -1,0 +1,12 @@
+{
+  "status": "NOT_RUN_SOURCE_REBUILD_IN_PROGRESS",
+  "batch_stream_consistency": null,
+  "random_prefix_consistency": null,
+  "future_mutation": null,
+  "label_removal": null,
+  "daily_reset": null,
+  "cross_day_pollution": null,
+  "parameter_provenance": null,
+  "external_data_permission": "UNCONFIRMED",
+  "independent_environment_load": null
+}

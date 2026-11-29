@@ -1,0 +1,10 @@
+{
+  "status": "NOT_RUN_BEST_MODEL_UNAVAILABLE",
+  "total_inference_seconds": null,
+  "mean_tick_ms": null,
+  "p95_tick_ms": null,
+  "p99_tick_ms": null,
+  "peak_memory_bytes": null,
+  "peak_cuda_allocated_bytes": null,
+  "note": "Tooling fixture timings are not best-model resource measurements."
+}

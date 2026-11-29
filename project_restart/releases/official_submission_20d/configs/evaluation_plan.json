@@ -1,0 +1,62 @@
+{
+  "model_name": "settled_pair_rank_teacher_v1",
+  "base_commit": "85e4de7cae6de76265c1965a65405910f8367a46",
+  "official_weights": [
+    0.2,
+    0.3,
+    0.5
+  ],
+  "split_16d": {
+    "train": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "validation": [
+      16,
+      17,
+      18,
+      19
+    ]
+  },
+  "full_public_dates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "full_public_rows": 4681350,
+  "expected_full_ticks": 93627,
+  "new_models_allowed": false,
+  "external_data_permission": "UNCONFIRMED",
+  "final_public_score_scope": "in_sample_after_20d_retrain"
+}

@@ -1,0 +1,4 @@
+* text eol=lf
+src/official_original/evaluate.py -text
+commit/model/*.pth filter=lfs diff=lfs merge=lfs -text
+commit.zip filter=lfs diff=lfs merge=lfs -text

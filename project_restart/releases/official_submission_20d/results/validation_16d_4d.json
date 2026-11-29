@@ -1,0 +1,37 @@
+{
+  "status": "HISTORICAL_REPORTED_NOT_REPRODUCED",
+  "model": "settled_pair_rank_teacher_v1",
+  "train_dates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "evaluation_dates": [
+    16,
+    17,
+    18,
+    19
+  ],
+  "historical_rows": 936250,
+  "historical_Y1_reported_8dp": 0.50231571,
+  "historical_Y2_reported_8dp": 0.39387384,
+  "historical_Y3_reported_8dp": 0.31313639,
+  "historical_score_unrounded": 0.3751934855622663,
+  "historical_score_rounded_4dp": 0.3752,
+  "measured_this_run": null,
+  "source": "../causal_16d_best/versions/settled_pair_rank_teacher_v1/README.md",
+  "warning": "Validation dates repeatedly used in model comparison; not a new blind holdout."
+}
