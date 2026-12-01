@@ -113,15 +113,7 @@ class CompactEventModel(BaseModel):
             if config.get('portfolio_lags_y3'):
                 self.register_buffer('sender_basis',torch.zeros(9,50))
                 self.register_buffer('portfolio_weights',torch.zeros(270,50))
-            if config.get('pair_margins_y3'):
-                self.register_buffer('pair_weights',torch.zeros(16))
-            if config.get('temporal_student_y3'):
-                from .temporal_student import Student
-                self.student=Student()
-        if config.get('term_curve_dim'):
-            from .term_curve import CurveNet
-            self.curve = CurveNet(config['term_curve_dim'])
-            self.register_buffer('curve_weights',torch.zeros(2,13,3))
+
         if config.get('stock_response') or config.get('tree_shape'):
             self.register_buffer('projectors',torch.zeros(2,50,50))
         if config.get('stock_response'):
@@ -182,10 +174,6 @@ class CompactEventModel(BaseModel):
                 self.book_readout=self.book_weights.cpu().numpy()
             if self.config.get('matured_skill_y3'):
                 self.skill_readout=self.skill_weights.cpu().numpy()
-            if self.config.get('pair_margins_y3'):
-                self.pair_readout=self.pair_weights.cpu().numpy()
-            if self.config.get('term_curve_dim'):
-                self.curve_readout = self.curve_weights.cpu().numpy()
             if self.config.get('stock_response'):
                 self.stock_arrays = self.projectors.cpu().numpy(),self.stock_weights.cpu().numpy()
             if self.config.get('tree_shape'):
@@ -203,10 +191,9 @@ class CompactEventModel(BaseModel):
                 from .joint_graph import JointExperts
                 if self.executor is None:
                     self.executor = JointExperts()
-                p,feats,curve = self.executor.features(self,day,raw,x,graph)
+                p,feats = self.executor.features(self,day,raw,x,graph)
             else:
                 p,feats = self._fields(raw,x,day,graph)
-                curve = None
             avg = feats.mean(0,keepdims=True)
             correction = (feats-avg)@relative+avg@common
             if self.config.get('stock_response'):
@@ -222,11 +209,6 @@ class CompactEventModel(BaseModel):
                 if self.config.get('tree_relative_only'):
                     change -= change.mean()
                 result[:,2] += change
-            if curve is not None:
-                from .term_curve import curve_difference
-                diff = curve_difference(curve,result)
-                avg_curve = diff.mean(0,keepdims=True)
-                result += (diff-avg_curve)@self.curve_readout[0]+avg_curve@self.curve_readout[1]
             if self.config.get('side_stage_dim'):
                 result=self.stage.refine(result,day.side_forecast,day.calibrated_open,self.tick)
                 if self.config.get('law_active'):
@@ -235,10 +217,6 @@ class CompactEventModel(BaseModel):
                     center=signals.mean(0,keepdims=True)
                     calibrated=result
                     result=calibrated+((signals-center)@self.law_readout[0]+center@self.law_readout[1])
-                    if self.config.get('pair_margins_y3'):
-                        from .pair_margins import pair_fields
-                        fields=pair_fields(p,day.calibrated_open,day.side_forecast,calibrated,result)
-                        result[:,2]+=fields@self.pair_readout
                 if self.config.get('book_path_active'):
                     center=day.book_path.mean(0,keepdims=True)
                     result+=(day.book_path-center)@self.book_readout[0]+center@self.book_readout[1]
@@ -264,11 +242,6 @@ class CompactEventModel(BaseModel):
                     q=.5*(day.calibrated_open[:,1]+day.side_forecast[:,1])
                     filtered=day.settlement.update(raw,q,self.tick)
                     result[:,2]+=peer_signal(filtered[...,0],day.settlement_maps)
-                if self.config.get('temporal_student_y3'):
-                    local,market=self.config['temporal_student_y3']
-                    difference=day.student_forecast-result[:,2]
-                    mean=difference.mean()
-                    result[:,2]+=local*(difference-mean)+market*mean
             result = self.partial_curve.update(raw, result)
             day.result = torch.from_numpy(result).to(x.device)
             day.previous = x.detach().clone()

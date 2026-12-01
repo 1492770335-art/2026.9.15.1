@@ -31,16 +31,11 @@ def _patch_raw_sources(dataset, modules):
 def train_experts(args, dataset, source, output):
     sys.path.insert(0, str(source))
     os.environ["TULIN_RUN_DIR"] = str(args.run_dir)
-    import experiment_causal_return_basket_v1 as basket
     import experiment_endpoint_innovation_v1 as endpoint
     import experiment_quote_event_gru_v1 as event
     import experiment_phase_future_book_v1 as phase
-    import experiment_pooled_price_impact_v1 as impact
-    import experiment_factor_exposure_return_v1 as factor
-    import experiment_multiscale_return_net_v1 as multiscale
-    import experiment_book_spline_network_v1 as spline
 
-    _patch_raw_sources(dataset, (basket, endpoint, event, phase, impact, factor, multiscale, spline))
+    _patch_raw_sources(dataset, (endpoint, event, phase))
     _patch_raw_sources(dataset, (event.inn, event.impact, phase.inn,
                                  phase.impact, phase.spline))
     torch.set_num_threads(2)

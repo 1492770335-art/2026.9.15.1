@@ -29,10 +29,6 @@ class JointExperts:
         loc,m = model.bars(bars,bars_vol.expand(3,-1),meta)
         multiscale = ((loc+model.bars.beta*m[:,None])*self.factors[:,None]).T
         values = [p,q,response,multiscale]
-        if model.config.get('term_curve_dim'):
-            from .term_curve import predict_curve
-            x,v=self.views[10:]
-            values.append(predict_curve(model.curve,x[None],v[None])[0])
         if model.config.get('side_stage_dim'):
             sides,risk=self.views[10:12]
             prediction,_,logits,conditional=model.stage.side(sides[None],risk[None])
@@ -48,16 +44,11 @@ class JointExperts:
         phase=day.book.phase_inputs(raw)
         if t==0:
             day.pressure_bars=PressureBars()
-            if model.config.get('term_curve_dim'):
-                from .term_curve import CurveWindow
-                day.curve_window=CurveWindow()
             model.opening.reset()
             if model.config.get('side_stage_dim'):
                 model.stage.reset()
         bars=day.pressure_bars.observe(raw,day.book)
         arrays=(*event,*phase,np.array([[np.exp(-t/400)]],np.float32),*bars)
-        if model.config.get('term_curve_dim'):
-            arrays+=day.curve_window.observe(raw,t)
         if model.config.get('side_stage_dim'):
             arrays+=model.stage.observe(raw)
         new = self.buffer is None or self.buffer.device != x.device
@@ -101,5 +92,4 @@ class JointExperts:
             day.calibrated_open=model.stage.opening(joint[:,-8:],t)
             if model.config.get('law_active'):
                 day.side_law=joint[:,15:55]
-        curve=joint[:,12:-8].copy() if model.config.get('term_curve_dim') else None
-        return p,np.concatenate(fields,axis=-1)[0],curve
+        return p,np.concatenate(fields,axis=-1)[0]
