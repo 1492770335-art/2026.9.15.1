@@ -1,0 +1,15 @@
+{
+  "model": "compact_runtime_no_cache_v3",
+  "date_ids": [16, 17, 18, 19],
+  "elapsed_with_setup_seconds": {
+    "16": 148.263901083,
+    "17": 153.443004414,
+    "18": 154.192514164,
+    "19": 156.019553820
+  },
+  "average_seconds": 152.979743370,
+  "max_seconds": 156.019553820,
+  "limit_seconds": 180,
+  "sequential": true,
+  "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+}

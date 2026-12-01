@@ -1,0 +1,19 @@
+{
+  "training_dates": [8, 9, 10, 11, 12, 13, 14, 15],
+  "frames": 37450,
+  "storage": "sufficient_statistics_only",
+  "partial_scale": 1.5,
+  "extra_shrink": 2.0,
+  "extra_features": [
+    "relative_feature_0_times_price_mean_20",
+    "relative_feature_0_times_current_price_change",
+    "market_feature_0_times_price_mean_60"
+  ],
+  "extra_coefficients_y3": [
+    0.1149810570209048,
+    -0.02192098475040754,
+    0.7389279413505562
+  ],
+  "fit_seconds": 1337.615724273,
+  "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+}

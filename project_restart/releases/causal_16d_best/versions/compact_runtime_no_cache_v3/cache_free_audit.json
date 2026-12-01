@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "data": "/home/xzr/tulin/2026.9.15.1/project/project/data/public.parquet",
+  "commit": "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit",
+  "score": {
+    "corr0": 0.4959,
+    "corr1": 0.3797,
+    "corr2": 0.2808,
+    "score": 0.3535
+  },
+  "accessed_allowed_files": [
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/base.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/book_cycle.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/calibrated_side.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/features.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/joint_graph.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/matured_skill.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/network.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/opening_blocks.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/opening_panel.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/partial_curve.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/peer_settlement.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/pressure_bars.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/side_law.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/stock_response.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/__pycache__/y3_trees.cpython-39.pyc",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/conf/Model_0.json",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/conf/Model_1.json",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/conf/Model_2.json",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/model/Model_0.pth",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/model/Model_1.pth",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/model/Model_2.pth",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v3/commit/model/partial_curve.npz"
+  ],
+  "derived_cache": "not read"
+}
