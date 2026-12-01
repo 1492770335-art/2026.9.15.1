@@ -86,6 +86,10 @@ def fit(parquet: Path, commit: Path, output: Path, device: str,
     """Fit both readouts while retaining only sufficient statistics in memory."""
     network, models = _load_commit(commit, device)
     partial_curve = _load_partial_curve(Path(__file__).parents[1] / "commit")
+    network_partial = sys.modules.get(f"{network.__package__}.partial_curve")
+    partial_modules = [partial_curve]
+    if network_partial is not None and network_partial is not partial_curve:
+        partial_modules.append(network_partial)
 
     # Suppress the existing readout while generating the training teacher.
     # The model still executes the same causal state updates on every frame.
@@ -96,11 +100,12 @@ def fit(parquet: Path, commit: Path, output: Path, device: str,
     old_extra_relative = partial_curve._EXTRA_RELATIVE.copy()
     base_market = old_market.copy()
     base_relative = old_relative.copy()
-    partial_curve._MARKET[...] = 0
-    partial_curve._RELATIVE[...] = 0
-    partial_curve._PARTIAL_SCALE = 0.0
-    partial_curve._EXTRA_MARKET[...] = 0
-    partial_curve._EXTRA_RELATIVE[...] = 0
+    for module in partial_modules:
+        module._MARKET[...] = 0
+        module._RELATIVE[...] = 0
+        module._PARTIAL_SCALE = 0.0
+        module._EXTRA_MARKET[...] = 0
+        module._EXTRA_RELATIVE[...] = 0
     dataset = RawMemoryDataset(parquet)
     market_curve = partial_curve.PartialCurve()
     relative_curve = partial_curve.PartialCurve()
@@ -109,7 +114,6 @@ def fit(parquet: Path, commit: Path, output: Path, device: str,
     extra_stats = {
         "gram": np.zeros((3, 3)),
         "rhs": np.zeros((3, 3)),
-        "base": np.zeros((3, 3)),
         "market_cross": np.zeros((3, 20)),
         "relative_cross": np.zeros((3, 20)),
     }
@@ -142,17 +146,17 @@ def fit(parquet: Path, commit: Path, output: Path, device: str,
                 relative_stats["rhs"] += relative_x.T @ target
                 extra_stats["gram"] += extra_x.T @ extra_x
                 extra_stats["rhs"] += extra_x.T @ target
-                extra_stats["base"] += extra_x.T @ prediction
                 extra_stats["market_cross"] += extra_x.T @ market_design
                 extra_stats["relative_cross"] += extra_x.T @ relative_x
                 frames += 1
             print(f"fit partial curve day={day} frames={len(raw)}", flush=True)
     finally:
-        partial_curve._MARKET[...] = old_market
-        partial_curve._RELATIVE[...] = old_relative
-        partial_curve._PARTIAL_SCALE = old_partial_scale
-        partial_curve._EXTRA_MARKET[...] = old_extra_market
-        partial_curve._EXTRA_RELATIVE[...] = old_extra_relative
+        for module in partial_modules:
+            module._MARKET[...] = old_market
+            module._RELATIVE[...] = old_relative
+            module._PARTIAL_SCALE = old_partial_scale
+            module._EXTRA_MARKET[...] = old_extra_market
+            module._EXTRA_RELATIVE[...] = old_extra_relative
         del network, models
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
@@ -163,7 +167,7 @@ def fit(parquet: Path, commit: Path, output: Path, device: str,
     market = base_market
     relative = base_relative
     extra_delta = extra_stats["market_cross"] @ market + extra_stats["relative_cross"] @ relative
-    extra_rhs = extra_stats["rhs"] - extra_stats["base"] - _PARTIAL_SCALE * extra_delta
+    extra_rhs = extra_stats["rhs"] - _PARTIAL_SCALE * extra_delta
     extra_gram = extra_stats["gram"]
     extra_regularizer = .02 * np.diag(extra_gram).clip(1e-8, None) + 1e-8
     extra_coef = _EXTRA_SHRINK * np.linalg.solve(

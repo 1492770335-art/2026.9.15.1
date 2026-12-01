@@ -10,10 +10,10 @@
     "market_feature_0_times_price_mean_60"
   ],
   "extra_coefficients_y3": [
-    0.1149810570209048,
-    -0.02192098475040754,
-    0.7389279413505562
+    0.11498105702090325,
+    -0.0219209847504074,
+    0.7389279413505614
   ],
-  "fit_seconds": 1337.615724273,
+  "fit_seconds": 1181.592092251,
   "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
 }

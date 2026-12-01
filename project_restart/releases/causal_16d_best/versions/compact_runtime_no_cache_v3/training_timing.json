@@ -151,12 +151,12 @@
     }
   ],
   "timings_seconds": {
-    "event": 38.516851877007866,
-    "phase": 69.02044497198949,
-    "rolling_prediction_8_15": 31.782748890997027,
-    "partial_curve_fit": 1337.615724273,
-    "expert_total": 107.71767827001167,
-    "pipeline_total": 1477.116151434
+    "event": 43.33923814700029,
+    "phase": 94.34708110199972,
+    "rolling_prediction_8_15": 33.26725103999888,
+    "partial_curve_fit": 1182.169701237,
+    "expert_total": 137.864253966,
+    "pipeline_total": 1353.301206243
   },
   "cuda_device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
 }
