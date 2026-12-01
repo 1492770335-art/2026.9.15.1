@@ -1,0 +1,161 @@
+{
+  "data": "/home/xzr/tulin/project/data/public.parquet",
+  "days": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "prediction_storage": "memory_only",
+  "intermediate_files": [],
+  "rolling_checks": [
+    {
+      "day": 8,
+      "frames": 4681,
+      "event_shape": [
+        4681,
+        50,
+        3
+      ],
+      "phase_shape": [
+        4681,
+        50,
+        3
+      ],
+      "event_sum": -26189.492988538797,
+      "phase_sum": -53222.15738457092
+    },
+    {
+      "day": 9,
+      "frames": 4681,
+      "event_shape": [
+        4681,
+        50,
+        3
+      ],
+      "phase_shape": [
+        4681,
+        50,
+        3
+      ],
+      "event_sum": -1460.2722907753196,
+      "phase_sum": 11268.709996658523
+    },
+    {
+      "day": 10,
+      "frames": 4681,
+      "event_shape": [
+        4681,
+        50,
+        3
+      ],
+      "phase_shape": [
+        4681,
+        50,
+        3
+      ],
+      "event_sum": -1375.2014591186453,
+      "phase_sum": 4961.87265360896
+    },
+    {
+      "day": 11,
+      "frames": 4682,
+      "event_shape": [
+        4682,
+        50,
+        3
+      ],
+      "phase_shape": [
+        4682,
+        50,
+        3
+      ],
+      "event_sum": -10738.2009395996,
+      "phase_sum": -567.7264520220924
+    },
+    {
+      "day": 12,
+      "frames": 4681,
+      "event_shape": [
+        4681,
+        50,
+        3
+      ],
+      "phase_shape": [
+        4681,
+        50,
+        3
+      ],
+      "event_sum": -43565.02889019708,
+      "phase_sum": -42549.997425785754
+    },
+    {
+      "day": 13,
+      "frames": 4681,
+      "event_shape": [
+        4681,
+        50,
+        3
+      ],
+      "phase_shape": [
+        4681,
+        50,
+        3
+      ],
+      "event_sum": -48279.14083651798,
+      "phase_sum": -67043.19197587826
+    },
+    {
+      "day": 14,
+      "frames": 4681,
+      "event_shape": [
+        4681,
+        50,
+        3
+      ],
+      "phase_shape": [
+        4681,
+        50,
+        3
+      ],
+      "event_sum": 55148.76299284864,
+      "phase_sum": 38233.52442062987
+    },
+    {
+      "day": 15,
+      "frames": 4682,
+      "event_shape": [
+        4682,
+        50,
+        3
+      ],
+      "phase_shape": [
+        4682,
+        50,
+        3
+      ],
+      "event_sum": -7653.421117682883,
+      "phase_sum": -10082.230097834516
+    }
+  ],
+  "timings_seconds": {
+    "event": 38.516851877007866,
+    "phase": 69.02044497198949,
+    "rolling_prediction_8_15": 31.782748890997027,
+    "expert_total": 107.71767827001167,
+    "pipeline_total": 139.5004271610087
+  },
+  "cuda_device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+}
