@@ -78,7 +78,7 @@ def fit_stage(base, stage, labels, train_days, test_days):
 
 
 def run(args):
-    dataset = RawMemoryDataset(args.parquet, args.reader_python)
+    dataset = RawMemoryDataset(args.parquet)
     days = tuple(range(8, 16))
     started = time.perf_counter()
     reports = {}
@@ -108,7 +108,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--parquet", type=Path, required=True)
     cli.add_argument("--output", type=Path, required=True)
-    cli.add_argument("--reader-python", default="/home/xzr/miniconda3/bin/python")
     cli.add_argument("--device", default="cuda:0")
     cli.add_argument("--commit", nargs=2, action="append", metavar=("NAME", "PATH"), required=True)
     run(cli.parse_args())

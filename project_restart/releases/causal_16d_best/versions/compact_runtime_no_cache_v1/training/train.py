@@ -7,11 +7,12 @@ import json
 import os
 from pathlib import Path
 import sys
+import tempfile
 import time
 
 import torch
 
-from .raw_memory import RawMemoryDataset, verify_against_cache
+from .raw_memory import RawMemoryDataset
 
 
 def _patch_raw_sources(dataset, modules):
@@ -28,7 +29,7 @@ def _patch_raw_sources(dataset, modules):
 
 def train_experts(args, dataset, source, output):
     sys.path.insert(0, str(source))
-    os.environ.update(TULIN_RUN_DIR=str(args.run_dir), TULIN_PRIOR_SRC=str(source))
+    os.environ["TULIN_RUN_DIR"] = str(args.run_dir)
     import experiment_causal_return_basket_v1 as basket
     import experiment_endpoint_innovation_v1 as endpoint
     import experiment_quote_event_gru_v1 as event
@@ -39,18 +40,20 @@ def train_experts(args, dataset, source, output):
     import experiment_book_spline_network_v1 as spline
 
     _patch_raw_sources(dataset, (basket, endpoint, event, phase, impact, factor, multiscale, spline))
-    _patch_raw_sources(dataset, (event.inn, event.impact, event.base, phase.inn,
-                                 phase.impact, phase.spline, factor.net, factor.opening))
+    _patch_raw_sources(dataset, (event.inn, event.impact, phase.inn,
+                                 phase.impact, phase.spline))
     torch.set_num_threads(2)
     output.mkdir(parents=True, exist_ok=True)
     timings = {}
     for name, module in (("event", event), ("phase", phase)):
         started = time.perf_counter()
-        net = module.train(16, out=output) if name == "phase" else module.train(16)
-        torch.save({k: v.detach().cpu() for k, v in net.state_dict().items()},
-                   output / f"{name}_net_16.pth")
+        with tempfile.TemporaryDirectory(prefix=f".{name}_", dir=output) as work:
+            module.OUT = Path(work)
+            net = module.train(16, out=module.OUT)
+            torch.save({k: v.detach().cpu() for k, v in net.state_dict().items()},
+                       output / f"{name}_net_16.pth")
+            del net
         timings[name] = time.perf_counter() - started
-        del net
         torch.cuda.empty_cache()
         gc.collect()
     return timings, (event, phase)
@@ -87,20 +90,12 @@ def rollout_in_memory(dataset, modules, output):
 
 
 def run(args):
-    dataset = RawMemoryDataset(args.parquet, args.reader_python)
-    if args.verify_cache:
-        verify_against_cache(dataset, args.verify_cache)
-    source = args.run_dir / "prior_src"
+    dataset = RawMemoryDataset(args.parquet)
+    source = args.source or args.run_dir / "src"
+    if not source.is_dir():
+        raise FileNotFoundError(f"training source directory does not exist: {source}")
     started = time.perf_counter()
-    if args.reuse_experts:
-        sys.path.insert(0, str(source))
-        os.environ.update(TULIN_RUN_DIR=str(args.run_dir), TULIN_PRIOR_SRC=str(source))
-        import experiment_quote_event_gru_v1 as event
-        import experiment_phase_future_book_v1 as phase
-        _patch_raw_sources(dataset, (event, phase, event.inn, phase.inn))
-        timings, modules = {}, (event, phase)
-    else:
-        timings, modules = train_experts(args, dataset, source, args.output)
+    timings, modules = train_experts(args, dataset, source, args.output)
     training_elapsed = time.perf_counter() - started
     rollout_seconds, checks = rollout_in_memory(dataset, modules, args.output)
     timings["rolling_prediction_8_15"] = rollout_seconds
@@ -124,7 +119,5 @@ if __name__ == "__main__":
     cli.add_argument("--run-dir", type=Path, required=True)
     cli.add_argument("--parquet", type=Path, required=True)
     cli.add_argument("--output", type=Path, required=True)
-    cli.add_argument("--reader-python", default="/home/xzr/miniconda3/bin/python")
-    cli.add_argument("--verify-cache", type=Path)
-    cli.add_argument("--reuse-experts", action="store_true")
+    cli.add_argument("--source", type=Path)
     run(cli.parse_args())

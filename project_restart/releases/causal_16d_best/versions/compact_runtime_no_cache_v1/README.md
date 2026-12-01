@@ -2,9 +2,15 @@
 
 本目录保留此前简化组合模型的原始网络、权重和配置。四日合并验证分数为 `0.35113349822549006`，相关系数为 `0.49589425025004086 / 0.37851890369828145 / 0.27679795413199487`。
 
-推理入口只接收当前时刻的 `50 x 100` 原始行情帧。模型在进程内维护 `BookState`、事件历史、盘口状态、开盘状态、压力状态和各阶段的已发出预测。推理不读取 `competition_priors`、`day_*.npy`、`side_*.npy`、`rolling_*.npy` 或其他预测缓存。缓存只用于历史训练和离线重复实验的加速，不是模型推理输入。
+推理入口只接收当前时刻的 `50 x 100` 原始行情帧。模型在进程内维护 `BookState`、事件历史、盘口状态、开盘状态、压力状态和各阶段的已发出预测。推理不读取 `competition_priors`、`day_*.npy`、`side_*.npy`、`rolling_*.npy` 或其他预测缓存。
 
-训练复现入口位于 `training/`。`raw_memory.py` 从原始 `public.parquet` 读取单日数据，`retrain_memory.py` 按顺序训练两个基础专家，滚动预测保留在 Python 内存中，不写入 `side_*`、`rolling_*` 或折内预测文件。`in_memory_y3.py` 顺序回放日期 8–15 并拟合三个 Y3 阶段的强度诊断。训练和回放报告分别是 `training_timing.json` 与 `y3_timing_selection.json`。
+训练复现入口是根目录的 `train.sh`。它调用 `training/train.py`，从原始 `public.parquet` 读取单日数据，按顺序训练两个基础专家，再在内存中回放日期 8–15。整个过程不写入 `side_*`、`rolling_*` 或折内预测文件。Y3 阶段诊断单独位于 `training/y3_diagnostic.py`，避免把诊断流程和基础训练混在一起。
+
+```bash
+./train.sh /path/to/public.parquet ./training_output
+```
+
+训练所需的最小上游源码已经包含在 `training/source/`，也可以通过 `TRAINING_SOURCE=/path/to/src` 覆盖。训练输出和报告写入第二个参数指定的目录，不会污染源码目录或 `commit/`。
 
 本轮单 GPU 训练用时为事件 GRU 80.98 秒、盘口专家 80.15 秒、合计 162.15 秒。四日提交推理按日期 16、17、18、19 顺序独立启动，平均含加载耗时 79.36 秒，峰值显存 1254 MiB。未四舍五入合并分数为 `0.35113349822549`，与 `validation.json` 的 `0.35113349822549006` 只差浮点显示精度。详细统计在 `inference_timing.json`。
 
