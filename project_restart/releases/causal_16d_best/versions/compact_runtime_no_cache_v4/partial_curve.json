@@ -1,0 +1,25 @@
+{
+  "training_dates": [8, 9, 10, 11, 12, 13, 14, 15],
+  "frames": 37450,
+  "storage": "sufficient_statistics_only",
+  "partial_scale": 1.5,
+  "extra_shrink": 2.5657881919222807,
+  "extra_features": [
+    "relative_feature_0_times_price_mean_20",
+    "relative_feature_0_times_current_price_change",
+    "market_feature_0_times_price_mean_60",
+    "relative_feature_9_times_price_mean_20",
+    "relative_feature_2_times_price_mean_5",
+    "relative_feature_13_times_current_price_change"
+  ],
+  "extra_coefficients_y3": [
+    0.11498105702090325,
+    -0.0219209847504074,
+    0.7389279413505614,
+    0.5086499436287968,
+    -0.24348552512528743,
+    0.2604322439359201
+  ],
+  "fit_seconds": 1243.512288355,
+  "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+}
