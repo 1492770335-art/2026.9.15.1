@@ -1,0 +1,18 @@
+{
+  "split": {
+    "training_dates": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+    "validation_dates": [16, 17, 18, 19],
+    "rows": 936250
+  },
+  "pooled": {
+    "corr": [0.49589425025004086, 0.3797152492786681, 0.28505535579548713],
+    "score": 0.35562110273135217
+  },
+  "baseline": {
+    "version": "compact_runtime_no_cache_v4",
+    "score": 0.3544976987809534
+  },
+  "gain": 0.0011234039503988,
+  "rounding": "unrounded pooled score used for release decision",
+  "evaluation": "sequential full replay through the official evaluator"
+}
