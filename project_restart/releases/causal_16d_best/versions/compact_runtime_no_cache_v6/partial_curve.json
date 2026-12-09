@@ -1,0 +1,143 @@
+{
+  "training_dates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "storage": "state_dict_buffers_only",
+  "extra_features": [
+    "market_feature_0_times_price_mean_60",
+    "relative_feature_0_times_price_mean_20",
+    "relative_feature_0_times_current_price_change",
+    "relative_feature_9_times_price_mean_20",
+    "relative_feature_2_times_price_mean_5",
+    "relative_feature_13_times_sign_of_current_price_change",
+    "relative_feature_3_times_price_mean_5",
+    "relative_feature_4_times_sign_of_current_price_change"
+  ],
+  "per_target": {
+    "y0": {
+      "market": {
+        "cfg": null,
+        "cv_gain": 1e-05,
+        "cols": 5
+      },
+      "relative": {
+        "cfg": null,
+        "cv_gain": 1e-05,
+        "cols": 12
+      },
+      "extra": {
+        "cfg": null,
+        "cv_gain": 1e-05,
+        "cols": 4
+      }
+    },
+    "y1": {
+      "market": {
+        "cfg": null,
+        "cv_gain": 1e-05,
+        "cols": 4
+      },
+      "relative": {
+        "cfg": [
+          0.01,
+          0.25
+        ],
+        "cv_gain": 0.00015913062965944302,
+        "cols": 9
+      },
+      "extra": {
+        "cfg": null,
+        "cv_gain": 1e-05,
+        "cols": 5
+      }
+    },
+    "y2": {
+      "market": {
+        "cfg": null,
+        "cv_gain": 1e-05,
+        "cols": 4
+      },
+      "relative": {
+        "cfg": [
+          0.05,
+          0.5
+        ],
+        "cv_gain": 0.0006272445483773703,
+        "cols": 7
+      },
+      "extra": {
+        "cfg": null,
+        "cv_gain": 1e-05,
+        "cols": 6
+      }
+    }
+  },
+  "partial_scale": 1.0,
+  "market_nonzero": 0,
+  "relative_nonzero": 16,
+  "extra_market": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "extra_relative": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "final_16d_cv_corr": [
+    0.49491500957772827,
+    0.3896638294697569,
+    0.2816914827330275
+  ],
+  "final_16d_cv_score": 0.3567278921229865
+}

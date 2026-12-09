@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "data": "/home/xzr/tulin/2026.9.15.1/project/project/data/public.parquet",
+  "commit": "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v6/commit",
+  "device": "cuda:0",
+  "score": {
+    "corr0": 0.5001,
+    "corr1": 0.3832,
+    "corr2": 0.2782,
+    "score": 0.3541
+  },
+  "forbidden_opens": [],
+  "derived_cache": "not read",
+  "sidecar_npz_weights": "none",
+  "sidecar_files_in_commit": [],
+  "accessed_allowed_files": [
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v6/commit/conf/Model_0.json",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v6/commit/conf/Model_1.json",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v6/commit/conf/Model_2.json",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v6/commit/model/Model_0.pth",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v6/commit/model/Model_1.pth",
+    "/home/xzr/tulin/2026.9.15.1/project_restart/releases/causal_16d_best/versions/compact_runtime_no_cache_v6/commit/model/Model_2.pth"
+  ]
+}

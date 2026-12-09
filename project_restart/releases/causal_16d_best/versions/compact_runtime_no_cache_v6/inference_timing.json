@@ -1,0 +1,15 @@
+{
+  "device": "cuda:0",
+  "cuda_device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "mode": "fresh_reload_per_day_official_evaluator",
+  "daily_seconds": {
+    "16": 161.129,
+    "17": 162.0792,
+    "18": 152.9809,
+    "19": 171.9208
+  },
+  "mean_seconds": 162.0275,
+  "max_seconds": 171.9208,
+  "limit_seconds": 180.0,
+  "within_limit": true
+}
