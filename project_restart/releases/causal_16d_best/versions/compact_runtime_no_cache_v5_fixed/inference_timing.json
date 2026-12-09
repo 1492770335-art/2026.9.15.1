@@ -1,0 +1,21 @@
+{
+  "model": "compact_runtime_no_cache_v5_fixed",
+  "date_ids": [
+    16,
+    17,
+    18,
+    19
+  ],
+  "elapsed_with_setup_seconds": {
+    "16": 81.77931145299226,
+    "17": 81.57352231896948,
+    "18": 82.08844407310244,
+    "19": 82.41032322705723
+  },
+  "average_seconds": 81.96290026803035,
+  "max_seconds": 82.41032322705723,
+  "limit_seconds": 180,
+  "sequential": true,
+  "device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "source": "official evaluator fresh per-day reload, no prediction cache, no sidecar npz"
+}

@@ -1,0 +1,123 @@
+{
+  "training_dates": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "storage": "state_dict_buffers_only",
+  "extra_features": [
+    "market_feature_0_times_price_mean_60",
+    "relative_feature_0_times_price_mean_20",
+    "relative_feature_0_times_current_price_change",
+    "relative_feature_9_times_price_mean_20",
+    "relative_feature_2_times_price_mean_5",
+    "relative_feature_13_times_sign_of_current_price_change",
+    "relative_feature_3_times_price_mean_5",
+    "relative_feature_4_times_sign_of_current_price_change"
+  ],
+  "per_target": {
+    "y0": {
+      "market": {
+        "cfg": null,
+        "inner_gain": 0.0,
+        "cols": 5
+      },
+      "relative": {
+        "cfg": null,
+        "inner_gain": 0.0,
+        "cols": 9
+      },
+      "extra": {
+        "cfg": null,
+        "inner_gain": 0.0,
+        "cols": 4
+      }
+    },
+    "y1": {
+      "market": {
+        "cfg": null,
+        "inner_gain": 0.0,
+        "cols": 4
+      },
+      "relative": {
+        "cfg": null,
+        "inner_gain": 0.0,
+        "cols": 9
+      },
+      "extra": {
+        "cfg": null,
+        "inner_gain": 0.0,
+        "cols": 2
+      }
+    },
+    "y2": {
+      "market": {
+        "cfg": null,
+        "inner_gain": 0.0,
+        "cols": 0
+      },
+      "relative": {
+        "cfg": null,
+        "inner_gain": 0.0,
+        "cols": 11
+      },
+      "extra": {
+        "cfg": null,
+        "inner_gain": 0.0,
+        "cols": 4
+      }
+    }
+  },
+  "partial_scale": 1.0,
+  "market_nonzero": 0,
+  "relative_nonzero": 0,
+  "extra_market": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "extra_relative": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "data": "/home/xzr/tulin/2026.9.15.1/project/project/data/public.parquet",
+  "training_dates": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "rolling_oof_dates": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "opening_seeds": [
+    42,
+    43,
+    44
+  ],
+  "weights_id": "9a7b81ed995c8d299e9f4e90ccee548c3f8ef6c5c0cbbaa0828da7d0a2512673",
+  "tensor_count": 464,
+  "prediction_storage": "memory_only",
+  "sidecar_npz_weights": null,
+  "stages": {
+    "oof_consensus_teacher": {
+      "oof_8_15_corr": [
+        0.4893375598263508,
+        0.3813881594731254,
+        0.262520263406955
+      ],
+      "oof_8_15_score": 0.34354409151068527
+    },
+    "linear_readout": {
+      "y0": {
+        "reg_r": 0.05,
+        "mult_r": 1.0,
+        "alpha_r": 0.25,
+        "reg_c": 0.15,
+        "mult_c": 64.0,
+        "alpha_c": 0.25,
+        "scale_r": 1.1,
+        "scale_c": 1.2,
+        "inner_rel": 0.4651354060148379,
+        "inner_mkt": 0.7377236768282612,
+        "inner_corr": 0.5004081080385403
+      },
+      "y1": {
+        "reg_r": 0.05,
+        "mult_r": 4.0,
+        "alpha_r": 0.5,
+        "reg_c": 0.15,
+        "mult_c": 16.0,
+        "alpha_c": 0.7,
+        "scale_r": 0.9,
+        "scale_c": 1.2,
+        "inner_rel": 0.36248222980050737,
+        "inner_mkt": 0.5491337916673494,
+        "inner_corr": 0.4145138678925825
+      },
+      "y2": {
+        "reg_r": 0.05,
+        "mult_r": 16.0,
+        "alpha_r": 0.7,
+        "reg_c": 0.5,
+        "mult_c": 4.0,
+        "alpha_c": 0.7,
+        "scale_r": 0.9,
+        "scale_c": 1.0,
+        "inner_rel": 0.27548912334009223,
+        "inner_mkt": 0.4036398824457782,
+        "inner_corr": 0.3240426184923008
+      },
+      "inner_oof_score": 0.38645709122163324
+    },
+    "y3_trees": {
+      "tree_scale": 0.0,
+      "alpha_t": 0.5,
+      "inner_y2_gain": 0.0
+    },
+    "calibrated_side": {
+      "y0": {
+        "shrink": 0.0,
+        "inner_gain": 0.0
+      },
+      "y1": {
+        "shrink": 0.0,
+        "inner_gain": 0.0
+      },
+      "y2": {
+        "shrink": 0.0,
+        "inner_gain": 0.0
+      }
+    },
+    "side_law": {
+      "y0": {
+        "shrink": 0.0,
+        "inner_gain": 0.0
+      },
+      "y1": {
+        "shrink": 0.0,
+        "inner_gain": 0.0
+      },
+      "y2": {
+        "shrink": 0.0,
+        "inner_gain": 0.0
+      }
+    },
+    "matured_skill": {
+      "skill_shrink": 0.0,
+      "inner_y2_gain": 0.0
+    },
+    "book_cycle": {
+      "cycle_shift": 1,
+      "target_scales": [
+        1.0,
+        1.0,
+        0.0
+      ]
+    },
+    "peer_settlement": {
+      "settlement_shrink": 0.2,
+      "settlement_size": 0.3184536985162788,
+      "inner_y2_gain": 0.0005492395210802137
+    },
+    "partial_curve": {
+      "per_target": {
+        "y0": {
+          "market": {
+            "cfg": null,
+            "inner_gain": 0.0,
+            "cols": 5
+          },
+          "relative": {
+            "cfg": null,
+            "inner_gain": 0.0,
+            "cols": 9
+          },
+          "extra": {
+            "cfg": null,
+            "inner_gain": 0.0,
+            "cols": 4
+          }
+        },
+        "y1": {
+          "market": {
+            "cfg": null,
+            "inner_gain": 0.0,
+            "cols": 4
+          },
+          "relative": {
+            "cfg": null,
+            "inner_gain": 0.0,
+            "cols": 9
+          },
+          "extra": {
+            "cfg": null,
+            "inner_gain": 0.0,
+            "cols": 2
+          }
+        },
+        "y2": {
+          "market": {
+            "cfg": null,
+            "inner_gain": 0.0,
+            "cols": 0
+          },
+          "relative": {
+            "cfg": null,
+            "inner_gain": 0.0,
+            "cols": 11
+          },
+          "extra": {
+            "cfg": null,
+            "inner_gain": 0.0,
+            "cols": 4
+          }
+        }
+      },
+      "partial_scale": 1.0,
+      "market_nonzero": 0,
+      "relative_nonzero": 0,
+      "extra_market": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "extra_relative": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  },
+  "reload_check": {
+    "frames_checked": 64,
+    "reset_max_abs_diff": 0.0,
+    "shared_live_day": true
+  },
+  "timings_seconds": {
+    "rolling_fold_end_8_train": 601.1262222849764,
+    "rolling_fold_end_8_infer": 89.33592256403062,
+    "rolling_fold_end_12_train": 936.8085680120857,
+    "rolling_fold_end_12_infer": 50.18170306191314,
+    "rolling_fold_end_14_train": 334.16738410596736,
+    "rolling_fold_end_14_infer": 46.630393428960815,
+    "rolling_total": 2058.620077069965,
+    "readouts_total": 292.4707761410391,
+    "final_experts_0_15": 3019.109297098941,
+    "pipeline_total": 5376.622537637013
+  },
+  "device": "cuda:0",
+  "cuda_device": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+}
