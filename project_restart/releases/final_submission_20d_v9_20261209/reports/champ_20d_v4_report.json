@@ -1,0 +1,403 @@
+{
+  "selected_architecture": "V9",
+  "verified_16_19_score_unrounded": 0.3597255040651982,
+  "verified_16_19_score_4dp": 0.3597,
+  "total_tensors": 3201,
+  "total_neural_nets": 96,
+  "active_v9_families": [
+    "pconv400",
+    "pgru400",
+    "sbclean"
+  ],
+  "active_v10_families": [],
+  "total_params": 15947831,
+  "baskets_locked": {
+    "0": [
+      "raw_0",
+      "norm_0",
+      "ea_0",
+      "enc_0",
+      "bars_0",
+      "fac_0",
+      "book_0",
+      "st_0"
+    ],
+    "1": [
+      "lru_1",
+      "tcnl_1",
+      "enc_1",
+      "tcnd_1",
+      "enc_0",
+      "ea_0",
+      "tcn32_1",
+      "bars_0",
+      "norm_1",
+      "fac_0",
+      "book_1",
+      "bars_1",
+      "st_0",
+      "lru32_1",
+      "vc_0",
+      "sbc_0",
+      "pgr_0",
+      "pcv_1"
+    ],
+    "2": [
+      "enc_1",
+      "enc_2",
+      "raw_1",
+      "norm_0",
+      "norm_1",
+      "tcnl_1",
+      "tcnl_2",
+      "lru_1",
+      "lru_2",
+      "gnorm_2",
+      "tcnd_1",
+      "tcnd_2",
+      "tcn32_1",
+      "tcn32_2",
+      "bars_1",
+      "bars_2",
+      "book_1",
+      "fac_1",
+      "el_1",
+      "vc_1",
+      "gru32_2",
+      "ist_1",
+      "pcv_1",
+      "sbc_1",
+      "pgr_1"
+    ]
+  },
+  "oof_12d_cv": {
+    "arch_tag": "V9",
+    "dims": 379,
+    "active_v9_families": [
+      "pconv400",
+      "pgru400",
+      "sbclean"
+    ],
+    "active_v10_families": [],
+    "n_oof_days": 12,
+    "oof_days": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "stage0": {
+      "score": 0.31574898418706654,
+      "corr": [
+        0.4642851101364673,
+        0.3591714038313883,
+        0.23028108202071312
+      ],
+      "y3_mkt": 0.2678677463427367
+    },
+    "stage1": {
+      "rel": {
+        "Y1": {
+          "mode": "zero_prior",
+          "lam_pred": 0.02,
+          "lam_aux": 0.15,
+          "gamma": 1.0,
+          "base": 0.464285,
+          "after": 0.492496,
+          "gain": 0.028211,
+          "w_L2": 0.6923
+        },
+        "Y2": {
+          "mode": "zero_prior",
+          "lam_pred": 0.02,
+          "lam_aux": 0.15,
+          "gamma": 0.95,
+          "base": 0.359171,
+          "after": 0.384965,
+          "gain": 0.025793,
+          "w_L2": 0.7408
+        },
+        "Y3": {
+          "mode": "1overM_prior",
+          "lam_pred": 0.12,
+          "lam_aux": 0.15,
+          "gamma": 1.0,
+          "base": 0.230281,
+          "after": 0.253722,
+          "gain": 0.023441,
+          "w_L2": 0.604
+        }
+      },
+      "mkt_1overN": {
+        "Y1": {
+          "n_experts": 8,
+          "alpha_full": 0.22,
+          "alphas_fold": [
+            0.22,
+            0.23,
+            0.21,
+            0.2,
+            0.22,
+            0.23
+          ]
+        },
+        "Y2": {
+          "n_experts": 18,
+          "alpha_full": 0.25,
+          "alphas_fold": [
+            0.24,
+            0.26,
+            0.23,
+            0.23,
+            0.25,
+            0.26
+          ]
+        },
+        "Y3": {
+          "n_experts": 25,
+          "alpha_full": 0.21,
+          "alphas_fold": [
+            0.21,
+            0.23,
+            0.2,
+            0.2,
+            0.22,
+            0.23
+          ]
+        }
+      },
+      "score": 0.3558356580038404,
+      "corr": [
+        0.49696547261597335,
+        0.39251875007071924,
+        0.2773738769188599
+      ],
+      "y3_mkt": 0.3369209324415047
+    },
+    "stage3": {
+      "rel": {
+        "Y1": {
+          "lam": null,
+          "base": 0.496965,
+          "after": 0.496965,
+          "gain": 0.0
+        },
+        "Y2": {
+          "lam": 0.5,
+          "gamma": 0.7,
+          "base": 0.392519,
+          "after": 0.392674,
+          "gain": 0.000156
+        },
+        "Y3": {
+          "lam": 0.15,
+          "gamma": 0.7,
+          "base": 0.277374,
+          "after": 0.277563,
+          "gain": 0.00019
+        }
+      },
+      "mkt": {
+        "Y1": {
+          "lam": 2.0,
+          "gamma": 1.0,
+          "base": 0.496965,
+          "after": 0.497262,
+          "gain": 0.000296
+        },
+        "Y2": {
+          "lam": null,
+          "base": 0.392674,
+          "after": 0.392674,
+          "gain": 0.0
+        }
+      },
+      "score": 0.35603633594260103,
+      "corr": [
+        0.4972615897406813,
+        0.3926743420884877,
+        0.2775634307358369
+      ],
+      "y3_mkt": 0.3369209324415047
+    },
+    "stage4": {
+      "rel": {
+        "Y1": {
+          "lam": 0.5,
+          "gamma": 1.25,
+          "base": 0.497262,
+          "after": 0.497868,
+          "gain": 0.000607
+        },
+        "Y2": {
+          "lam": 0.5,
+          "gamma": 0.7,
+          "base": 0.392674,
+          "after": 0.39294,
+          "gain": 0.000266
+        },
+        "Y3": {
+          "lam": null,
+          "base": 0.277563,
+          "after": 0.277563,
+          "gain": 0.0
+        }
+      },
+      "score": 0.3562373849269859,
+      "corr": [
+        0.4978684612209854,
+        0.3929399243829014,
+        0.2775634307358369
+      ],
+      "y3_mkt": 0.3369209324415047
+    },
+    "stage6": {
+      "score": 0.35648691077547456,
+      "corr": [
+        0.49826034098549965,
+        0.3933753986020378,
+        0.27764444599552657
+      ],
+      "y3_mkt": 0.33722408909530055
+    },
+    "stage7": {
+      "alpha": 0.25,
+      "score": 0.3568227395804796,
+      "corr": [
+        0.49826034098549965,
+        0.3933753986020378,
+        0.27831610360553677
+      ],
+      "y3_mkt": 0.33722408909530055
+    },
+    "stage8": {
+      "rel": {
+        "Y1": {
+          "lam": null,
+          "base": 0.49826,
+          "after": 0.49826,
+          "gain": 0.0
+        },
+        "Y2": {
+          "lam": 0.5,
+          "gamma": 0.8,
+          "base": 0.393375,
+          "after": 0.393395,
+          "gain": 2e-05
+        },
+        "Y3": {
+          "lam": 0.15,
+          "gamma": 0.8,
+          "base": 0.278316,
+          "after": 0.278693,
+          "gain": 0.000377
+        }
+      },
+      "ex_m": {
+        "Y1": {
+          "lam": null,
+          "base": 0.49826,
+          "after": 0.49826,
+          "gain": 0.0
+        },
+        "Y2": {
+          "lam": 0.05,
+          "gamma": 0.8,
+          "base": 0.393395,
+          "after": 0.393604,
+          "gain": 0.000209
+        },
+        "Y3": {
+          "lam": 0.8,
+          "gamma": 0.6,
+          "base": 0.278693,
+          "after": 0.278719,
+          "gain": 2.5e-05
+        }
+      },
+      "ex_r": {
+        "Y1": {
+          "lam": null,
+          "base": 0.49826,
+          "after": 0.49826,
+          "gain": 0.0
+        },
+        "Y2": {
+          "lam": 0.04,
+          "gamma": 0.8,
+          "base": 0.393604,
+          "after": 0.393996,
+          "gain": 0.000392
+        },
+        "Y3": {
+          "lam": 0.04,
+          "gamma": 0.8,
+          "base": 0.278719,
+          "after": 0.280171,
+          "gain": 0.001452
+        }
+      },
+      "score": 0.3579362699880875,
+      "corr": [
+        0.49826034098549965,
+        0.39399575725236663,
+        0.2801709492305551
+      ],
+      "y3_mkt": 0.33746830946736994
+    },
+    "stage9_vr": {
+      "info": {
+        "Y1": {
+          "reg": null,
+          "gain": 0.0
+        },
+        "Y2": {
+          "reg": null,
+          "gain": 0.0
+        },
+        "Y3": {
+          "reg": null,
+          "gain": 0.0
+        }
+      },
+      "score": 0.3579362699880875,
+      "corr": [
+        0.49826034098549965,
+        0.39399575725236663,
+        0.2801709492305551
+      ],
+      "y3_mkt": 0.33746830946736994
+    }
+  },
+  "final_audit": {
+    "commit_dir": "C:\\Users\\asus\\Desktop\\\u56fe\u7075\u676f\\remote_review\\v5_deployment_20261204\\champ_20d_v4\\commit",
+    "full_day_ticks": 4682,
+    "full_day_seconds": 159.252,
+    "under_180s_limit": true,
+    "all_finite": true,
+    "output_shape_verified": [
+      50,
+      1
+    ],
+    "all_share_liveday": true,
+    "reset_max_abs": 0.0,
+    "causality_max_abs": 0.0,
+    "sidecar_npz_files": [],
+    "base_py_matches_official": true,
+    "all_3_pth_identical": true,
+    "all_3_json_weights_id_match": true,
+    "weights_sha256": "8fd49cf62ca81fd360ca4c70cd5e3c209af2cd3933767cb124a1979da95cd146",
+    "model_pth_mb": 64.84,
+    "frozen_legacy_tensors_used": 0,
+    "external_data_used": false
+  },
+  "total_build_seconds": 655.54
+}

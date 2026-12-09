@@ -1,0 +1,48 @@
+{
+  "status": "ready_for_final_submission",
+  "selected_model": "champ_20d_v4_v9_96nets",
+  "archive_filename": "武汉大学+刘一帆+赵凡思.zip",
+  "archive_bytes": 178033119,
+  "archive_sha256": "761e6682543c2e6c780847531f32e7854355fb482ef5aaa970fbc3bf8179ab4a",
+  "archive_file_count": 27,
+  "official_evaluator_sha256": "26f7a967b202b4bf9b51d8b160d3b42de116d96082530624638e16067beae6b0",
+  "public_parquet_sha256": "e03503ec4d519c043a5b95c4dd6684f25d2636dd00a1d015ba3128b1d7818556",
+  "verified_16_19_oos_same_arch": {
+    "score_unrounded": 0.3597255040651982,
+    "score_official_4dp": 0.3597
+  },
+  "verified_12d_8_19_6fold_cv": {
+    "score_unrounded": 0.3579362699880875,
+    "score_4dp": 0.3579
+  },
+  "verified_local_rtx3060_full_day_seconds": 159.252,
+  "archive_files_sha256": {
+    "base.py": "3040608d734778fec9d07fda444d418ab134ec07a64a133bb498150bfdb7f064",
+    "book_cycle.py": "fab210ad138efaadded4e1f4bc8e6ef96081ef6ace68f357e96bf3698e5436a0",
+    "calibrated_side.py": "09692728840f3b4bdce384b025e7d7c617625a3e007b9f5dcbaf441547b0254c",
+    "champ_modules.py": "226d52fce3b20b814b2744aa8a47614db25e40a53dc9b697ef8b4be95c657d89",
+    "conf/Model_0.json": "5d41d65cc650f4ff45a6d311b1ee625cf8f55fecfe8a5875823781a2322e96bb",
+    "conf/Model_1.json": "e32b2851e25b28c20a20aca6593bf67af09842b52a2c51aabfbef1bf71bd513a",
+    "conf/Model_2.json": "1b8f3dfa79bbcc7ccf71c4117fb43d45b3a026f2c295a00029ef888680604f13",
+    "description.md": "060c735838a58ea72878b7925d2f48d2cca66cede939b17287071d9d56eec85c",
+    "features.py": "88910121dee28929f0063a41f4b3b312e8d9f87cbf49b2b71ce92c217a5e27e3",
+    "joint_graph.py": "7e61fdd51324e8a006de0206bd36e61dbda5e56ddf11b8b7212e8cb38f4c078a",
+    "matured_skill.py": "80969acb2cec8edac63bd26fc083a9241534df81ad70fc5801fdd39e690aa0b5",
+    "model/Model_0.pth": "8fd49cf62ca81fd360ca4c70cd5e3c209af2cd3933767cb124a1979da95cd146",
+    "model/Model_1.pth": "8fd49cf62ca81fd360ca4c70cd5e3c209af2cd3933767cb124a1979da95cd146",
+    "model/Model_2.pth": "8fd49cf62ca81fd360ca4c70cd5e3c209af2cd3933767cb124a1979da95cd146",
+    "network.py": "c87f6b5d017a2b9f1af29559fb00c7f8036f17287e31854d0194462a87c23f31",
+    "opening_blocks.py": "d65a37911d2f8223ca6768b22441a6db935bab5d9e8628b5bf407dc8195afd93",
+    "opening_panel.py": "2716e72a44f6cb9f89156d808cdc27ebe55aafc94e1ec60fe0f989d65cb564f3",
+    "partial_curve.py": "2cfbe353334c925289ff460adef46f3f529f60030bc7ec39f794afdcae5ff6cb",
+    "peer_settlement.py": "e5e1e254fc569b158a04ed4bf98ccdcdeeceba143b6f64a88bc31eadfc0ff11c",
+    "pressure_bars.py": "eb2e542ced116415804ec9c6ba0df7deb609db7026d334fd00d1b7181acd256c",
+    "side_law.py": "6525555666ab399075d3f2e08f7c67053c71a35f937563d66e97c953de579f6a",
+    "stock_response.py": "5ccd8c8259a817c5cd0f41fb9acd7710f6dddb85dc6de4f8526b09484c4d1909",
+    "v6_modules.py": "bcc2dadbf5e66b1336ae23af606f94ca33c95be72f995f2d2b41e40508c788ab",
+    "v7_modules.py": "e2e96c7e45974347fcdd4e479010f2622b290c92c2e894c776977eec073b0539",
+    "v8_modules.py": "2ad67956e8fc707c6cc1c22566b6b1d9452fd5d14c3327cd44565d1f8de476e4",
+    "v9_modules.py": "51d8de4d266ca4fe82ea588a1db72c536c0df39f9edbff0206b528f958555dd3",
+    "y3_trees.py": "4dd1dc05ba60c5b0f4f82f270c0831da8649f960fc8e5c6833bd41a8f4ab4c7e"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "model": "CompactEventModel",
+  "target": 2,
+  "weights_id": "8fd49cf62ca81fd360ca4c70cd5e3c209af2cd3933767cb124a1979da95cd146",
+  "dims": 379,
+  "phase_dim": 275,
+  "pressure_dim": 131,
+  "opening_panel": true,
+  "opening_seeds": 3,
+  "tree_shape": [
+    160,
+    5
+  ],
+  "joint_graph": true,
+  "law_active": [
+    true,
+    true,
+    true
+  ],
+  "side_stage_dim": 146,
+  "stage_active": [
+    true,
+    false,
+    true
+  ],
+  "matured_skill_y3": true,
+  "peer_settlement_y3": true,
+  "settlement_rate": 0.0007515223882149105,
+  "book_cycle_targets": [
+    true,
+    true,
+    true
+  ],
+  "cycle_shift": 1.0,
+  "transfer_targets": [
+    true,
+    true,
+    true
+  ],
+  "opening_y2_gru": true,
+  "opening_tcn_dilated": true,
+  "opening_tcn32": true,
+  "opening_lru32": true,
+  "opening_gru32": true,
+  "opening_tcn64": true,
+  "opening_gru64": true,
+  "factor_seeds": 2,
+  "pair_seeds": 2,
+  "dense_path_seeds": 3,
+  "book_seeds": 3,
+  "event_seeds": 5,
+  "pressure_seeds": 3,
+  "bars_seeds": 3,
+  "side_seeds": 3,
+  "event_attn_seeds": 3,
+  "event_long_seeds": 3,
+  "volclock_seeds": 3,
+  "volclock_long_seeds": 3,
+  "variance_cal": true,
+  "bookv2_seeds": 3,
+  "stcross_seeds": 3,
+  "interleaved_seeds": 3,
+  "pconv400_seeds": 3,
+  "pgru400_seeds": 3,
+  "sbclean_seeds": 3
+}
