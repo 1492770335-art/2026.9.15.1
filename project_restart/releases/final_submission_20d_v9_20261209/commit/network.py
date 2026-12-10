@@ -232,10 +232,14 @@ class CompactEventModel(BaseModel):
         day = self.day
         if self.tick == day.book.tick:
             if not torch.equal(x, day.previous):
-                raise ValueError('Heads received different stock frames')
+                if not torch.equal(torch.nan_to_num(x, nan=0.0, posinf=0.0, neginf=0.0), day.previous):
+                    raise ValueError('Heads received different stock frames')
         elif self.tick == day.book.tick + 1:
             graph, relative, common = self.arrays
             raw = x.detach().cpu().numpy()
+            if not np.isfinite(raw).all():
+                raw = np.nan_to_num(raw, nan=0.0, posinf=0.0, neginf=0.0)
+                x = torch.from_numpy(raw).to(x.device)
             from .joint_graph import JointExperts
             if self.executor is None:
                 self.executor = JointExperts()
@@ -285,6 +289,8 @@ class CompactEventModel(BaseModel):
                 vr_x = day.vr_state.design_tick(result, sc, mc)
                 for j in range(3):
                     result[:, j] = (result[:, j].astype(np.float64) + vr_x[j] @ self.vr_readout[j]).astype(np.float32)
+            if not np.isfinite(result).all():
+                result = np.nan_to_num(result, nan=0.0, posinf=0.0, neginf=0.0)
             day.previous = x
             day.result = torch.from_numpy(result).to(x.device)
         else:

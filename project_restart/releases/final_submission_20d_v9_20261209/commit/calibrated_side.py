@@ -46,12 +46,12 @@ class QuoteFeatures:
         def field(i):
             return np.arcsinh(row[:,i].astype(np.float32))
         signed = np.stack([field(i) for i in (0,11,26,34,36,38,64,74)],axis=-1)
-        shared = np.stack((np.log1p(spread),np.log(quantum.clip(.01,None)),valid,
+        shared = np.stack((np.log1p(np.maximum(spread, 0)),np.log(quantum.clip(.01,None)),valid,
                            field(7),field(16),field(40),field(77),field(78)),axis=1)
         r = row[:,0].astype(float)-.00136
         self.energy[n%97] = self.energy[tick%97]+r*r
         energy = self.energy[n%97]-self.energy[max(0,n-96)%97]
-        vol = (.45+.55*np.sqrt((8+energy)/(8+min(n,96)))).clip(.55,3).astype(np.float32)
+        vol = (.45+.55*np.sqrt((8+np.maximum(0.0, energy))/(8+min(n,96)))).clip(.55,3).astype(np.float32)
         values = []
         for k,(sign,move,other,size,opposite) in enumerate(((1,bid,-ask,bid_size,ask_size),(-1,-ask,bid,ask_size,bid_size))):
             self.last_move[k,move!=0] = tick

@@ -107,7 +107,7 @@ class PressureBars:
             parts.append(((self.pressure[hi%231]-self.pressure[lo%231])/max(1,hi-lo)).astype(np.float32))
         def volatility(h,k):
             squared = self.energy[n%129]-self.energy[max(0,n-h)%129]
-            return np.sqrt((k+squared)/(min(n,h)+k)).clip(.45,4)
+            return np.sqrt((k+np.maximum(0.0, squared))/(min(n,h)+k)).clip(.45,4)
         v = volatility(96,8)
         hit = (self.active[n%73]-self.active[max(0,n-64)%73])/min(n,64)
         context = [np.log(.15+v),hit]
@@ -123,7 +123,7 @@ class PressureBars:
         lo = np.maximum(0,n-self.widths[:,None]*(self.positions+1))
         length = (hi-lo).clip(1)[:,:,None]
         ret = (state.total[hi%241]-state.total[lo%241])/(np.sqrt(length)*vol)
-        energy = np.sqrt((self.energy[hi%129]-self.energy[lo%129])/length)/vol
+        energy = np.sqrt(np.maximum(0.0, self.energy[hi%129]-self.energy[lo%129])/length)/vol
         hit = (self.active[hi%73]-self.active[lo%73])/length
         book = (self.book[hi%73]-self.book[lo%73])/length[...,None]
         valid = np.broadcast_to((hi-lo)[:,:,None]/self.widths[:,None,None],ret.shape)

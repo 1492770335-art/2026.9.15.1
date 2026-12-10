@@ -25,7 +25,7 @@ class Settlement:
         n=self.tick
         slot=n%21
         frame=raw.astype(np.float16,copy=False)
-        self.level[slot]=self.level[(n-1)%21]+np.log1p(self.rate*(frame[:,0].astype(float)-.00136))
+        self.level[slot]=self.level[(n-1)%21]+np.log1p(np.maximum(self.rate*(frame[:,0].astype(float)-.00136), -0.99))
         self.issued[slot]=medium
         self.last_missing[np.all(frame==self.template,axis=-1)]=n
         signal=np.zeros((50,3))
